@@ -1,0 +1,35 @@
+{
+  "dev": {
+    "fragments": 20,
+    "relations": {
+      "requires_labor": 10,
+      "has_labor_norm": 2,
+      "requires_material": 6,
+      "requires_equipment": 9
+    },
+    "negative": 5,
+    "sources": [
+      "SRC.LABOR_7353",
+      "SRC.TK_INNER_380",
+      "SRC.TTK_WALLS"
+    ],
+    "unmatched": [],
+    "sha256": "1d729c9e848c9af1ffbebeb065953ef64eb758ebc8a3e4abc760a45eeea2ac92"
+  },
+  "test": {
+    "fragments": 20,
+    "relations": {
+      "requires_labor": 4,
+      "requires_equipment": 12,
+      "has_labor_norm": 4,
+      "requires_material": 6
+    },
+    "negative": 2,
+    "sources": [
+      "SRC.GESN_2022",
+      "SRC.TK_OUTER_3"
+    ],
+    "unmatched": [],
+    "sha256": "2df8467d26cfd1f74d2a0c7f3e251564c6b92230f63336a403ae01b922bf0ab2"
+  }
+}
