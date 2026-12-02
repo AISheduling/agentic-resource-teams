@@ -1,0 +1,20 @@
+{
+  "data/corpus/09_history_synth_3_vedomost.txt": "1093577286131ef89643e5195ffa44647b9398501e125bd29cd7c4f33bd2578e",
+  "data/corpus/2a19fabd.txt": "0cc3597156eb2357d48b62ff29af83763d54676fc36c24a4a4445af366e594ff",
+  "data/corpus/07_history_synth_1_zhurnal.txt": "f601984ac092f6349392e00497785f9d17cf5dc169e24b1f9f72b5edec6e0fec",
+  "data/corpus/08_history_synth_2_akt.txt": "a834e41f52dd5aa1c9ffa23d5593501b031418d66be4e3e15de930d2502d7c72",
+  "data/corpus/e7024228.txt": "0452933c80ca1ff7487f4b4bdccbc38496fa1aa5245aa5809f36eb0671888a9a",
+  "data/corpus/a23763d1.txt": "439d3f58e66064f9da30acf494e4a3ae2b746a1aaa2661916e9a7f23eddc2fe5",
+  "data/corpus/5a524561.txt": "64a688241d2af01cd53123008098a94a74dee94d6ff4e187630e5ba05256851d",
+  "data/corpus/dadfc8d0.txt": "856e4ecbd0095f1b35037d64b04328cf8fb45c590154874fca2e1b356eaecbb1",
+  "data/corpus/f17c1436.txt": "ceac91e5c0c6251be24eaa65acfebe5c744717373391f6b4ec467e0f5d06615c",
+  "data/annotations/dev.jsonl": "654f74ae6aa5b70b3ac02b8967d820269cea95bf379ebad35c20b1ebef098357",
+  "data/annotations/test.jsonl": "7b0364d98abe5a324c02b1bd9b00fc55f5eef4911f9318b7d12b7915a0b2f579",
+  "data/annotations/retrieval/dev.jsonl": "212fce3ba7b0750ef5a0161c16b09f1c9bf54da1c165bbd5bcd8a98e2860de39",
+  "configs/corpus_map.json": "4e5e1b3e9496dc929af60abba3e4f1b9c103375cb29e79849d673c57c7cc379a",
+  "configs/dictionaries/masonry.json": "a6707e08c75bb560bfcb581302162f6ec9b493110863a108d71cfb0ccccb03ba",
+  "configs/dictionaries/general.json": "e0bdd4382063e9e40bfcb8185679c1c5c1c5c4b1a03392c9ed396d32a4f80aa1",
+  "configs/dictionaries/triggers.json": "9d7b5210585455c02b8e78e33b3a822f01a56cc048c422b65275dba06f537218",
+  "configs/dictionaries/construction.json": "3d1498a40a107ccc3a836d2f372ee87465226dc30a2591accc778e16e54f9c1c",
+  "configs/prompts/extraction.txt": "8136891d937c750963cfe763ddb1816b645176fddd2b0908e190b0ef52b19311"
+}
