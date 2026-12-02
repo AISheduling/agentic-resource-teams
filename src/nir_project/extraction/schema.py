@@ -25,6 +25,9 @@ def validate(relations, text):
         require(isinstance(r,dict) and isinstance(r.get('relation'),str) and r['relation'] in TYPES, 'invalid relation')
         w,v = r.get('work'),r.get('resource')
         require(isinstance(w,dict) and string(w.get('name')) and isinstance(w.get('attributes'),dict), 'invalid work')
+        require('quantity' in w and 'unit' in w, 'missing work measurement')
+        require(w['quantity'] is None or positive(w['quantity']), 'invalid work quantity')
+        require(w['unit'] is None or string(w['unit']), 'invalid work unit')
         a=w['attributes']
         for k in ('thickness_mm','volume','area','length','height_mm'):
             if k in a: require(a[k] is None or positive(a[k]), 'invalid '+k)
@@ -37,9 +40,6 @@ def validate(relations, text):
             require(v[k] is None or positive(v[k]), 'invalid '+k)
         for k in ('unit','per_unit'):
             require(v[k] is None or string(v[k]), 'invalid '+k)
-        require((v['per_quantity'] is None)==(v['per_unit'] is None), 'incomplete denominator')
-        require(v['quantity'] is None or v['unit'] is not None, 'missing quantity unit')
-        require(v['per_quantity'] is None or v['quantity'] is not None, 'denominator without quantity')
         require(string(r.get('quote')) and r['quote'] in text, 'quote not in text')
         for k in ('conditions','variant_id'):
             require(k in r and (r[k] is None or string(r[k])), 'invalid '+k)
