@@ -1,4 +1,4 @@
-import argparse,json,os
+import argparse,json,os,time
 from urllib.request import Request, urlopen
 from nir_project.extraction.normalization import load_dictionary
 from pathlib import Path
@@ -22,14 +22,17 @@ def main():
             result={'fragment_id':row['fragment_id'],'prompt':request,'configuration':a.config}
             if not a.prepare:
                 result['model']=a.model
+                started=time.perf_counter()
                 try:
                     if a.backend=='ollama':
                         payload=dict(model=a.model,prompt=request,stream=False,format='json',options=dict(temperature=0,seed=42,num_predict=4096,num_ctx=8192))
                         req=Request('http://localhost:11434/api/generate',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'})
-                        with urlopen(req,timeout=600) as response: result['raw']=json.load(response)['response']
+                        with urlopen(req,timeout=600) as response: payload_result=json.load(response)
+                        result['raw']=payload_result['response']; result['input_tokens']=payload_result.get('prompt_eval_count'); result['output_tokens']=payload_result.get('eval_count')
                     else:
-                        response=client.responses.create(model=a.model,input=request); result['raw']=response.output_text
+                        response=client.responses.create(model=a.model,input=request); result['raw']=response.output_text; result['input_tokens']=getattr(response.usage,'input_tokens',None); result['output_tokens']=getattr(response.usage,'output_tokens',None)
                     result['relations']=validate(json.loads(result['raw'])['relations'],row['text'])
                 except Exception as e: result['error']=str(e)
+                finally: result['elapsed_seconds']=time.perf_counter()-started
             out.write(json.dumps(result,ensure_ascii=False)+'\n'); out.flush()
 if __name__=='__main__': main()
