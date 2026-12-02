@@ -14,6 +14,7 @@ def parse_number(s):
     return float(s.replace(',','.'))
 def normalize_rate(quantity,unit,per_quantity,per_unit):
     unit=normalize_unit(unit); per_unit=normalize_unit(per_unit)
+    if quantity is None: return quantity,unit,per_quantity,per_unit
     if unit=='1000 шт': quantity*=1000; unit='шт.'
     if per_quantity is not None: quantity/=per_quantity; per_quantity=1
     return quantity,unit,per_quantity,per_unit
