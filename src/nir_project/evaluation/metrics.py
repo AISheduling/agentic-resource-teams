@@ -1,9 +1,10 @@
 from collections import Counter
 import json
+from nir_project.extraction.normalization import clean, normalize_unit
 
 def key(r,strict=False):
-    w=r['work']; v=r['resource']; k=(w['name'].casefold().strip(),r['relation'],v['name'].casefold().strip())
-    if strict: k+=(json.dumps([w['attributes'],{x:v[x] for x in ('grade','count','quantity','unit','per_quantity','per_unit')},r['conditions'],r['variant_id'] is not None],sort_keys=True,ensure_ascii=False),)
+    w=r['work']; v=r['resource']; k=(clean(w['name']),r['relation'],clean(v['name']))
+    if strict: k+=(json.dumps([w['quantity'],normalize_unit(w['unit']),w['attributes'],{x:(normalize_unit(v[x]) if x in ('unit','per_unit') else v[x]) for x in ('grade','count','quantity','unit','per_quantity','per_unit')},r['conditions'],r['variant_id'] is not None],sort_keys=True,ensure_ascii=False),)
     return k
 
 def score(gold,pred,strict=False):
