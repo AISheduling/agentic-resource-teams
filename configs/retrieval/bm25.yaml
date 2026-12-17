@@ -1,0 +1,9 @@
+method: BM25
+corpus: data/corpus
+corpus_map: configs/corpus_map.json
+queries: configs/retrieval/dev.jsonl
+k: 5
+k1: 1.5
+b: 0.75
+stage: diagnostic
+dataset: dev-partial
