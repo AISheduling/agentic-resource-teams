@@ -1,0 +1,47 @@
+{
+  "precision": 0.20000000000000004,
+  "recall": 1.0,
+  "queries": [
+    {
+      "query_id": "Q1",
+      "found": [
+        "SRC.TK_INNER_380:p2",
+        "SRC.GESN_2022:p20",
+        "SRC.TTK_WALLS:p6",
+        "SRC.TTK_WALLS:p8",
+        "SRC.TTK_WALLS:p4"
+      ],
+      "missing": [],
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "query_id": "Q2",
+      "found": [
+        "SRC.LABOR_7353:p23",
+        "SRC.LABOR_7353:p2",
+        "SRC.LABOR_7353:p3",
+        "SRC.LABOR_7353:p5",
+        "SRC.LABOR_7353:p30"
+      ],
+      "missing": [],
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "query_id": "Q3",
+      "found": [
+        "SRC.LABOR_7353:p3",
+        "SRC.LABOR_7353:p2",
+        "SRC.LABOR_7353:p44",
+        "SRC.TTK_WALLS:p15",
+        "SRC.TTK_WALLS:p23"
+      ],
+      "missing": [],
+      "precision": 0.2,
+      "recall": 1.0
+    }
+  ],
+  "index_seconds": 0.02724603899991962,
+  "total_seconds": 0.03172584999992978
+}
