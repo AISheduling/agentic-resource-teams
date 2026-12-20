@@ -86,6 +86,22 @@ def test_split_page_preserves_header() -> None:
         "Наименование работ 1 Кладка стен 2 Монтаж перемычек",
     )
 
+
+def test_bm25_fragment_search() -> None:
+    page = Page(
+        "synthetic",
+        1,
+        "1 Кладка стен 770 мм 2 Укладка перемычек краном",
+    )
+
+    fragments = split_page(page)
+    index = BM25(fragments)
+
+    hits = index.search("краном", k=1)
+
+    assert len(hits) == 1
+    assert hits[0][0].id == fragments[1].id
+
     fragments = split_page(page)
 
     assert len(fragments) == 3
