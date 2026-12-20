@@ -35,6 +35,16 @@ class Page:
         )
 
 
+@dataclass(frozen=True)
+class Fragment:
+    id: str
+    doc_id: str
+    page: int
+    text: str
+    start: int
+    end: int
+
+
 def load_pages(root: Path, corpus_map: Path) -> list[Page]:
     mapping = json.loads(corpus_map.read_text(encoding="utf-8"))
     pages: list[Page] = []
