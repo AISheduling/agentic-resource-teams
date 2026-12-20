@@ -2,7 +2,7 @@ from pathlib import Path
 
 from nir_project.retrieval.bm25 import BM25
 from nir_project.retrieval.corpus import Page, load_pages
-
+from nir_project.retrieval.passages import split_page
 
 def test_order_and_no_results() -> None:
     pages = [Page("s1", 1, "brick brick wall"), Page("s2", 1, "water pipe")]
@@ -33,3 +33,61 @@ def test_work_rows_do_not_mix_operations() -> None:
     first, second = work_rows(page)
     assert "кран" not in page.text[first[0] : first[1]]
     assert "кран" in page.text[second[0] : second[1]]
+
+
+def test_split_page() -> None:
+    page = Page(
+        "synthetic",
+        1,
+        "1 Кладка стен 770 мм 2 Укладка перемычек краном",
+    )
+
+    fragments = split_page(page)
+
+    assert len(fragments) == 2
+    assert "кран" not in fragments[0].text
+    assert "кран" in fragments[1].text
+
+
+def test_fragment_locator() -> None:
+    page = Page(
+        "synthetic",
+        2,
+        "1 Кладка стен 2 Монтаж перемычек",
+    )
+
+    fragments = split_page(page)
+
+    for fragment in fragments:
+        assert fragment.doc_id == page.doc_id
+        assert fragment.page == page.number
+        assert fragment.text == page.text[
+            fragment.start:fragment.end
+        ]
+
+        locator = page.locator(fragment.start, fragment.end)
+
+        assert locator["quote"] == fragment.text
+
+
+def test_split_page_without_rows() -> None:
+    page = Page("synthetic", 1, "Кирпичная кладка стен")
+
+    fragments = split_page(page)
+
+    assert len(fragments) == 1
+    assert fragments[0].text == page.text
+
+
+def test_split_page_preserves_header() -> None:
+    page = Page(
+        "synthetic",
+        1,
+        "Наименование работ 1 Кладка стен 2 Монтаж перемычек",
+    )
+
+    fragments = split_page(page)
+
+    assert len(fragments) == 3
+    assert fragments[0].text.strip() == "Наименование работ"
+    assert "".join(f.text for f in fragments) == page.text
