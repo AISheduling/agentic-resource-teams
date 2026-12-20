@@ -13,8 +13,8 @@ import yaml
 from nir_project.config import load_settings
 from nir_project.data_io import read_jsonl
 from nir_project.retrieval.bm25 import BM25
-from nir_project.retrieval.corpus import load_pages
-
+from nir_project.retrieval.corpus import Fragment, Page, load_pages
+from nir_project.retrieval.passages import split_page
 
 def main() -> None:
     p = argparse.ArgumentParser()
@@ -30,18 +30,31 @@ def main() -> None:
         raise SystemExit("Commit tracked changes before running a numerical experiment")
     settings = load_settings()
     started = time.perf_counter()
-    pages = load_pages(Path(cfg["corpus"]), Path(cfg["corpus_map"]))
-    index = BM25(pages, cfg["k1"], cfg["b"])
+    pages = load_pages(
+        Path(cfg["corpus"]),
+        Path(cfg["corpus_map"]),
+    )
+    unit = cfg.get("unit", "page")
+    search_units: list[Page | Fragment]
+    if unit == "fragment":
+        search_units = []
+        for page in pages:    
+            search_units.extend(split_page(page))
+    elif unit == "page":
+        search_units = list(pages)
+    else:
+        raise ValueError(f"Unknown retrieval unit: {unit}")
+    index = BM25(search_units, cfg["k1"], cfg["b"])
     index_seconds = time.perf_counter() - started
     queries = read_jsonl(Path(cfg["queries"]))
-    page_ids = {page.id for page in pages}
+    unit_ids = {item.id for item in search_units}
     trace = []
     for q in queries:
         relevant = set(q["relevant"])
-        if not relevant or not relevant <= page_ids:
+        if not relevant or not relevant <= unit_ids:
             raise ValueError(f"invalid known relevance: {q['query_id']}")
         hits = index.search(q["query"], cfg["k"])
-        found = [page.id for page, _ in hits]
+        found = [item.id for item, _ in hits]
         trace.append(
             dict(
                 query_id=q["query_id"],
@@ -73,7 +86,15 @@ def main() -> None:
                 commit=commit,
             )
         )
-        mlflow.log_params(dict(k=cfg["k"], k1=cfg["k1"], b=cfg["b"], seed=settings.seed))
+        mlflow.log_params(
+            dict(
+                k=cfg["k"],
+                k1=cfg["k1"],
+                b=cfg["b"],
+                seed=settings.seed,
+                unit=unit,
+            )
+        )
         mlflow.log_metrics(metrics)
         mlflow.log_artifact(str(a.config))
         report = dict(
