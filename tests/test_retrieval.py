@@ -3,6 +3,11 @@ from pathlib import Path
 from nir_project.retrieval.bm25 import BM25
 from nir_project.retrieval.corpus import Page, load_pages
 from nir_project.retrieval.passages import split_page
+import numpy as np
+import pytest
+from numpy.typing import NDArray
+
+from nir_project.retrieval.vector import VectorIndex
 
 def test_order_and_no_results() -> None:
     pages = [Page("s1", 1, "brick brick wall"), Page("s2", 1, "water pipe")]
@@ -107,3 +112,80 @@ def test_bm25_fragment_search() -> None:
     assert len(fragments) == 3
     assert fragments[0].text.strip() == "Наименование работ"
     assert "".join(f.text for f in fragments) == page.text
+
+def fake_encoder(texts: list[str]) -> NDArray[np.float32]:
+    vectors = {
+        "passage: Кладка стен": [1.0, 0.0],
+        "passage: Монтаж перемычек": [0.0, 1.0],
+        "query: Возведение стен": [1.0, 0.0],
+    }
+
+    return np.asarray(
+        [vectors[text] for text in texts],
+        dtype=np.float32,
+    )
+
+
+def test_vector_search() -> None:
+    pages = [
+        Page("s1", 1, "Кладка стен"),
+        Page("s2", 1, "Монтаж перемычек"),
+    ]
+
+    index = VectorIndex(pages, fake_encoder)
+    hits = index.search("Возведение стен", k=1)
+
+    assert len(hits) == 1
+    assert hits[0][0].id == "s1:p1"
+    assert hits[0][1] == 1.0
+
+
+def test_vector_empty_query() -> None:
+    pages = [Page("s1", 1, "Кладка стен")]
+    index = VectorIndex(pages, fake_encoder)
+
+    assert index.search("") == []
+
+
+def test_vector_fragment_locator() -> None:
+    page = Page("s1", 1, "Кладка стен")
+    fragments = split_page(page)
+
+    index = VectorIndex(fragments, fake_encoder)
+    hits = index.search("Возведение стен", k=1)
+
+    fragment, score = hits[0]
+
+    assert fragment.id == fragments[0].id
+    assert fragment.doc_id == page.doc_id
+    assert fragment.page == page.number
+    assert fragment.text == page.text[fragment.start:fragment.end]
+    assert score == 1.0
+
+def test_vector_invalid_k() -> None:
+    pages = [Page("s1", 1, "Кладка стен")]
+    index = VectorIndex(pages, fake_encoder)
+
+    with pytest.raises(ValueError):
+        index.search("Возведение стен", k=0)
+
+
+def test_vector_empty_corpus() -> None:
+    with pytest.raises(ValueError, match="empty corpus"):
+        VectorIndex([], fake_encoder)
+
+
+def test_vector_ranking() -> None:
+    pages = [
+        Page("s2", 1, "Монтаж перемычек"),
+        Page("s1", 1, "Кладка стен"),
+    ]
+
+    index = VectorIndex(pages, fake_encoder)
+    hits = index.search("Возведение стен", k=2)
+
+    assert len(hits) == 2
+    assert hits[0][0].id == "s1:p1"
+    assert hits[1][0].id == "s2:p1"
+    assert hits[0][1] == 1.0
+    assert hits[1][1] == 0.0
