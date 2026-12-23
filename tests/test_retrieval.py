@@ -1,13 +1,15 @@
 from pathlib import Path
 
-from nir_project.retrieval.bm25 import BM25
-from nir_project.retrieval.corpus import Page, load_pages
-from nir_project.retrieval.passages import split_page
 import numpy as np
 import pytest
 from numpy.typing import NDArray
 
+from nir_project.retrieval.bm25 import BM25
+from nir_project.retrieval.corpus import Page, load_pages
+from nir_project.retrieval.hybrid import HybridIndex, fuse
+from nir_project.retrieval.passages import MAX_CHARS, split_page
 from nir_project.retrieval.vector import VectorIndex
+
 
 def test_order_and_no_results() -> None:
     pages = [Page("s1", 1, "brick brick wall"), Page("s2", 1, "water pipe")]
@@ -66,9 +68,7 @@ def test_fragment_locator() -> None:
     for fragment in fragments:
         assert fragment.doc_id == page.doc_id
         assert fragment.page == page.number
-        assert fragment.text == page.text[
-            fragment.start:fragment.end
-        ]
+        assert fragment.text == page.text[fragment.start : fragment.end]
 
         locator = page.locator(fragment.start, fragment.end)
 
@@ -91,6 +91,11 @@ def test_split_page_preserves_header() -> None:
         "Наименование работ 1 Кладка стен 2 Монтаж перемычек",
     )
 
+    fragments = split_page(page)
+    assert len(fragments) == 3
+    assert fragments[0].text.strip() == "Наименование работ"
+    assert "".join(f.text for f in fragments) == page.text
+
 
 def test_bm25_fragment_search() -> None:
     page = Page(
@@ -107,11 +112,6 @@ def test_bm25_fragment_search() -> None:
     assert len(hits) == 1
     assert hits[0][0].id == fragments[1].id
 
-    fragments = split_page(page)
-
-    assert len(fragments) == 3
-    assert fragments[0].text.strip() == "Наименование работ"
-    assert "".join(f.text for f in fragments) == page.text
 
 def fake_encoder(texts: list[str]) -> NDArray[np.float32]:
     vectors = {
@@ -159,8 +159,9 @@ def test_vector_fragment_locator() -> None:
     assert fragment.id == fragments[0].id
     assert fragment.doc_id == page.doc_id
     assert fragment.page == page.number
-    assert fragment.text == page.text[fragment.start:fragment.end]
+    assert fragment.text == page.text[fragment.start : fragment.end]
     assert score == 1.0
+
 
 def test_vector_invalid_k() -> None:
     pages = [Page("s1", 1, "Кладка стен")]
@@ -172,7 +173,7 @@ def test_vector_invalid_k() -> None:
 
 def test_vector_empty_corpus() -> None:
     with pytest.raises(ValueError, match="empty corpus"):
-        VectorIndex([], fake_encoder)
+        VectorIndex[Page]([], fake_encoder)
 
 
 def test_vector_ranking() -> None:
@@ -189,3 +190,37 @@ def test_vector_ranking() -> None:
     assert hits[1][0].id == "s2:p1"
     assert hits[0][1] == 1.0
     assert hits[1][1] == 0.0
+
+
+def test_long_fragment_and_offsets() -> None:
+    page = Page("s", 1, "Кирпичная кладка " * 100)
+    parts = split_page(page)
+    assert all(len(p.text) <= MAX_CHARS for p in parts)
+    assert "".join(p.text for p in parts) == page.text
+    for part in parts:
+        assert page.text[part.start : part.end] == part.text
+
+
+def test_sentence_split() -> None:
+    page = Page("s", 1, "Кладка стен. Монтаж перемычек краном.")
+    parts = split_page(page)
+    assert len(parts) == 2
+    assert "кран" not in parts[0].text
+
+
+def test_rrf_overlap_and_tie() -> None:
+    a, b, c = [Page(x, 1, x) for x in ("a", "b", "c")]
+    hits = fuse([[(a, 100.0), (b, 1.0)], [(b, 0.9), (a, 0.2), (c, 0.1)]], 3)
+    assert [item.id for item, _ in hits] == [a.id, b.id, c.id]
+    assert hits[0][1] == pytest.approx(1 / 61 + 1 / 62)
+
+
+def test_hybrid_search() -> None:
+    pages = [Page("s1", 1, "Кладка стен"), Page("s2", 1, "Монтаж перемычек")]
+    index = HybridIndex(BM25(pages), VectorIndex(pages, fake_encoder))
+    hits = index.search("Возведение стен", 2)
+    assert hits[0][0] == pages[0]
+    assert hits[0][1] == pytest.approx(2 / 61)
+    assert index.search("") == []
+    with pytest.raises(ValueError):
+        index.search("Возведение стен", 21)

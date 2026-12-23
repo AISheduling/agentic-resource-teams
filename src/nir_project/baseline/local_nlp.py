@@ -2,6 +2,7 @@
 
 import argparse
 import re
+import time
 from pathlib import Path
 
 from nir_project.data_io import Record, method_input, prediction_record, read_jsonl, write_jsonl
@@ -151,10 +152,21 @@ def main() -> None:
     p.add_argument("--input", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
     a = p.parse_args()
-    write_jsonl(
-        a.output,
-        [prediction_record(row, extract(row)) for row in read_jsonl(a.input)],
-    )
+    results = []
+    for row in read_jsonl(a.input):
+        started = time.perf_counter()
+        try:
+            result = prediction_record(row, extract(row))
+        except (ValueError, KeyError, TypeError) as exc:
+            result = dict(fragment_id=row["fragment_id"], relations=[], error=str(exc))
+        result.update(
+            configuration="B3",
+            elapsed_seconds=time.perf_counter() - started,
+            input_tokens=0,
+            output_tokens=0,
+        )
+        results.append(result)
+    write_jsonl(a.output, results)
 
 
 if __name__ == "__main__":

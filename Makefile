@@ -1,4 +1,5 @@
 # One target for the agent hook, pre-commit and CI: `make check`.
+export MLFLOW_DISABLE_TELEMETRY ?= true
 .PHONY: check lint types test fmt run mlflow overlay rename
 
 check: lint types test

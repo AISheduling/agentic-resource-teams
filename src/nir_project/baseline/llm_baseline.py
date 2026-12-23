@@ -40,7 +40,7 @@ def main() -> None:
     p.add_argument("--model")
     p.add_argument("--prepare", action="store_true")
     p.add_argument("--config", choices=["B0", "B1", "B2"], default="B0")
-    p.add_argument("--backend", choices=["ollama", "openai"], default="ollama")
+    p.add_argument("--backend", choices=["ollama", "openai", "litellm"], default="ollama")
     a = p.parse_args()
     rows = read_jsonl(a.input)
     requests = prepare(rows, a.config)
@@ -50,14 +50,14 @@ def main() -> None:
     if not a.model:
         p.error("--model required")
     seed = int(os.getenv("SEED", "42"))
-    if a.backend == "openai":
-        if not os.getenv("OPENAI_API_KEY"):
-            p.error("OPENAI_API_KEY required")
-        from openai import OpenAI
-
-        client = OpenAI()
+    if a.backend == "openai" and not os.getenv("OPENAI_API_KEY"):
+        p.error("OPENAI_API_KEY required")
     for row, result in zip(rows, requests, strict=True):
         result["model"] = a.model
+        result["backend"] = a.backend
+        result["seed"] = seed
+        result["temperature"] = 0
+        result["max_output_tokens"] = 4096
         started = time.perf_counter()
         try:
             if a.backend == "ollama":
@@ -81,12 +81,16 @@ def main() -> None:
                     output_tokens=body.get("eval_count"),
                 )
             else:
-                response_api = client.chat.completions.create(
-                    model=a.model,
+                from litellm import completion
+
+                model_name = f"openai/{a.model}" if a.backend == "openai" else a.model
+                response_api = completion(
+                    model=model_name,
                     messages=[{"role": "user", "content": result["prompt"]}],
                     temperature=0,
                     seed=seed,
                     max_tokens=4096,
+                    response_format={"type": "json_object"},
                 )
                 usage = response_api.usage
                 result.update(
