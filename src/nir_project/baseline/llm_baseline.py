@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from nir_project.baseline.gateway import Gateway, Journal, Sender, json_answer
 from nir_project.data_io import Record, method_input, prediction_record, read_jsonl, write_jsonl
 from nir_project.extraction.normalization import load_dictionary
 from nir_project.extraction.schema import validate
@@ -33,6 +34,50 @@ def prepare(rows: list[Record], configuration: str) -> list[Record]:
     ]
 
 
+def run_gateway(
+    rows: list[Record],
+    requests: list[Record],
+    output: Path,
+    model: str,
+    sender: Sender,
+    max_tokens: int = 4096,
+) -> None:
+    journal = Journal(
+        output,
+        {
+            "backend": "lab_gateway",
+            "model": model,
+            "temperature": 0,
+            "max_tokens": max_tokens,
+            "requests": requests,
+        },
+    )
+    for row, request in zip(rows, requests, strict=True):
+        fid = row["fragment_id"]
+        if fid in journal.rows:
+            continue
+        result = {
+            **request,
+            "model": model,
+            "backend": "lab_gateway",
+            "temperature": 0,
+            "max_output_tokens": max_tokens,
+        }
+        try:
+            result.update(sender(model, request["prompt"], max_tokens))
+        except Exception as exc:
+            journal.append(fid, {**result, "error": type(exc).__name__, "relations": []})
+            raise RuntimeError(
+                "Gateway request failed; inspect local journal before resuming"
+            ) from None
+        try:
+            relations = validate(json_answer(result)["relations"], row["text"])
+            result.update(prediction_record(row, relations))
+        except (ValueError, KeyError, TypeError) as exc:
+            result.update(error=type(exc).__name__, relations=[])
+        journal.append(fid, result)
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--input", required=True, type=Path)
@@ -40,7 +85,12 @@ def main() -> None:
     p.add_argument("--model")
     p.add_argument("--prepare", action="store_true")
     p.add_argument("--config", choices=["B0", "B1", "B2"], default="B0")
-    p.add_argument("--backend", choices=["ollama", "openai", "litellm"], default="ollama")
+    p.add_argument(
+        "--backend", choices=["ollama", "openai", "litellm", "lab_gateway"], default="ollama"
+    )
+    p.add_argument("--execute-night", action="store_true")
+    p.add_argument("--allow-source-transfer", action="store_true")
+    p.add_argument("--max-tokens", type=int, default=4096)
     a = p.parse_args()
     rows = read_jsonl(a.input)
     requests = prepare(rows, a.config)
@@ -49,6 +99,15 @@ def main() -> None:
         return
     if not a.model:
         p.error("--model required")
+    if a.backend == "lab_gateway":
+        if not (a.execute_night and a.allow_source_transfer):
+            p.error("Confirm approved night window and source transfer")
+        if not 1 <= a.max_tokens <= 4096:
+            p.error("max-tokens must be between 1 and 4096")
+        if len({row["fragment_id"] for row in rows}) != len(rows):
+            p.error("duplicate fragment IDs")
+        run_gateway(rows, requests, a.output, a.model, Gateway(), a.max_tokens)
+        return
     seed = int(os.getenv("SEED", "42"))
     if a.backend == "openai" and not os.getenv("OPENAI_API_KEY"):
         p.error("OPENAI_API_KEY required")

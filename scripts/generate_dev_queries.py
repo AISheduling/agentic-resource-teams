@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from nir_project.baseline.gateway import Gateway, Journal, json_answer
 from nir_project.data_io import Record, read_jsonl, write_jsonl
 
 
@@ -36,6 +37,10 @@ def main() -> None:
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--model")
     p.add_argument("--prepare", action="store_true")
+    p.add_argument("--lab-gateway", action="store_true")
+    p.add_argument("--execute-night", action="store_true")
+    p.add_argument("--allow-source-transfer", action="store_true")
+    p.add_argument("--journal", type=Path)
     a = p.parse_args()
     rows = requests(read_jsonl(a.input))
     if a.prepare:
@@ -43,6 +48,38 @@ def main() -> None:
         return
     if not a.model:
         p.error("--model required unless --prepare")
+    if a.lab_gateway:
+        if not (a.execute_night and a.allow_source_transfer and a.journal):
+            p.error("Confirm night window and source transfer; specify journal")
+        sender = Gateway()
+        journal = Journal(
+            a.journal, {"rows": rows, "model": a.model, "temperature": 0, "max_tokens": 4096}
+        )
+        for row in rows:
+            parent = row["parent_id"]
+            if parent in journal.rows:
+                continue
+            result = {**row, "model": a.model, "generation": "llm"}
+            try:
+                result.update(sender(a.model, row["prompt"], 4096))
+            except Exception as exc:
+                journal.append(parent, {**result, "error": type(exc).__name__})
+                raise RuntimeError("Gateway request failed; inspect journal") from None
+            try:
+                queries = json_answer(result)["queries"]
+                if (
+                    not isinstance(queries, list)
+                    or len(queries) != 8
+                    or not all(isinstance(q, str) and q.strip() for q in queries)
+                    or len(set(q.strip().casefold() for q in queries)) != 8
+                ):
+                    raise ValueError("expected 8 distinct queries")
+                result.update(queries=queries, review_status="draft")
+            except (ValueError, KeyError, TypeError) as exc:
+                result.update(error=type(exc).__name__, review_status="failed")
+            journal.append(parent, result)
+        write_jsonl(a.output, list(journal.rows.values()))
+        return
     from litellm import completion
 
     result = []

@@ -67,7 +67,13 @@ def main() -> None:
             isinstance(row.get("elapsed_seconds"), (int, float)) for row in predicted.values()
         ),
     }
-    for field in ("elapsed_seconds", "input_tokens", "output_tokens"):
+    for field in (
+        "elapsed_seconds",
+        "input_tokens",
+        "output_tokens",
+        "total_tokens",
+        "reasoning_tokens",
+    ):
         values = [
             row[field] for row in predicted.values() if isinstance(row.get(field), (int, float))
         ]
@@ -75,6 +81,9 @@ def main() -> None:
             cost[field] = sum(values)
             cost[f"{field}_reported_rows"] = len(values)
     models = sorted({str(r["model"]) for r in predicted.values() if r.get("model")})
+    response_models = sorted(
+        {str(r["response_model"]) for r in predicted.values() if r.get("response_model")}
+    )
     backends = sorted({str(r["backend"]) for r in predicted.values() if r.get("backend")})
     mlflow.set_tracking_uri(settings.mlflow_tracking_uri)
     mlflow.set_experiment(settings.mlflow_experiment_name)
@@ -89,7 +98,13 @@ def main() -> None:
             )
         )
         mlflow.log_params(
-            dict(seed=settings.seed, method=a.method, models=str(models), backends=str(backends))
+            dict(
+                seed=settings.seed,
+                method=a.method,
+                models=str(models),
+                backends=str(backends),
+                response_models=str(response_models),
+            )
         )
         mlflow.log_metrics(cost)
         mlflow.log_metrics(
@@ -121,6 +136,7 @@ def main() -> None:
             cost=cost,
             models=models,
             backends=backends,
+            response_models=response_models,
             invalid_or_failed=errors,
             hashes={str(f): hashlib.sha256(f.read_bytes()).hexdigest() for f in paths},
         )
