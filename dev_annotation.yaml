@@ -1,0 +1,13 @@
+stage: dev_annotation
+seed: 42
+count: 120
+models:
+  - iairlab/qwen3-8b
+  - iairlab/qwen4-35b-a3b
+  - iairlab/qwen3.8-27b
+  - iairlab/meno-lite-0.1
+temperature: 0
+max_tokens: 4096
+minimum_interval_seconds: 13
+agreement_threshold: 3
+status: proposed

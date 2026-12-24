@@ -20,6 +20,9 @@ vector = [
 llm = [
     "litellm>=1.80,<2",
 ]
+gateway = [
+    "openai>=3.74.1,<4",
+]
 
 [dependency-groups]
 dev = [

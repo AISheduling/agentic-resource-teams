@@ -2220,6 +2220,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+gateway = [
+    { name = "openai" },
+]
 llm = [
     { name = "litellm" },
 ]
@@ -2241,12 +2244,13 @@ requires-dist = [
     { name = "litellm", marker = "extra == 'llm'", specifier = ">=1.80,<2" },
     { name = "mlflow", specifier = ">=3.16" },
     { name = "numpy", specifier = ">=2.0" },
+    { name = "openai", marker = "extra == 'gateway'", specifier = ">=3.74.1,<4" },
     { name = "pydantic-settings", specifier = ">=2.15" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "sentence-transformers", marker = "extra == 'vector'", specifier = "==5.1.2" },
 ]
-provides-extras = ["vector", "llm"]
+provides-extras = ["vector", "llm", "gateway"]
 
 [package.metadata.requires-dev]
 dev = [
