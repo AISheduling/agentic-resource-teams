@@ -29,7 +29,11 @@ def fingerprint(value: object) -> str:
 
 
 class Gateway:
-    def __init__(self, interval: float = 13.0) -> None:
+    def __init__(
+        self,
+        interval: float = 13.0,
+        enable_thinking: bool | None = None,
+    ) -> None:
         if interval < 13:
             raise ValueError("minimum interval is 13 seconds")
         from openai import OpenAI
@@ -41,6 +45,7 @@ class Gateway:
             timeout=300.0,
         )
         self.interval = interval
+        self.enable_thinking = enable_thinking
         self.last_started: float | None = None
 
     def __call__(self, model: str, prompt: str, max_tokens: int) -> Record:
@@ -55,6 +60,11 @@ class Gateway:
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
             max_tokens=max_tokens,
+            extra_body=(
+                {"chat_template_kwargs": {"enable_thinking": self.enable_thinking}}
+                if self.enable_thinking is not None
+                else None
+            ),
         )
         data = response.model_dump()
         choice = data["choices"][0]
