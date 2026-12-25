@@ -1,0 +1,8 @@
+stage: dev_query_generation
+model: iairlab/qwen3-8b
+parent_count: 15
+variants_per_parent: 8
+temperature: 0
+max_tokens: 4096
+minimum_interval_seconds: 13
+status: proposed

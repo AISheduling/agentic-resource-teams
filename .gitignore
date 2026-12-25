@@ -17,6 +17,9 @@ build/
 # data and experiment stores
 data/*
 !data/README.md
+!data/sources_rw.yaml
+results/baseline/
+results/local/
 mlflow.db
 mlruns/
 mlartifacts/

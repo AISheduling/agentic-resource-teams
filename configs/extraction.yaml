@@ -1,0 +1,5 @@
+stage: extraction
+input: data/prepared/dev.jsonl
+model: null
+seed: 42
+status: diagnostic

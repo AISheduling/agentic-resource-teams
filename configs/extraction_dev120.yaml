@@ -1,0 +1,11 @@
+stage: extraction
+input: data/prepared/dev_120_source_checked.jsonl
+model: iairlab/qwen3-8b
+seed: 42
+status: dev_diagnostic
+protocol: extraction-v2
+enable_thinking: false
+max_tokens: 4096
+timeout_seconds: 120
+minimum_interval_seconds: 13
+metrics: [basic, strict, normalized_basic, normalized_strict]
