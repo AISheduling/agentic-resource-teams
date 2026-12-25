@@ -1,5 +1,6 @@
 """Structural validation for extraction records (no model required)."""
 
+import copy
 import math
 import re
 from typing import Any
@@ -90,3 +91,25 @@ def validate_fragment(row: Record) -> list[Record]:
     require(type(row.get("page")) is int and row["page"] > 0, "invalid page")
     require(row.get("context") is None or isinstance(row["context"], str), "invalid context")
     return validate(row.get("relations"), row["text"])
+
+
+def normalize_representation(relation: Record) -> Record:
+    """Convert unambiguous JSON representations, never infer missing facts."""
+    r = copy.deepcopy(relation)
+    for container, fields in (
+        (r.get("work"), ("quantity",)),
+        (r.get("resource"), ("quantity", "per_quantity", "count", "grade")),
+    ):
+        if not isinstance(container, dict):
+            continue
+        for field in fields:
+            value = container.get(field)
+            if not isinstance(value, str):
+                continue
+            if field == "grade" and container.get("type") != "labor":
+                continue
+            if re.fullmatch(r"[1-9][0-9]*", value):
+                container[field] = int(value)
+            elif field in ("quantity", "per_quantity") and re.fullmatch(r"[0-9]+[.,][0-9]+", value):
+                container[field] = float(value.replace(",", "."))
+    return r

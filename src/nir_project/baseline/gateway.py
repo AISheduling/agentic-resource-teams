@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Protocol
 
@@ -28,31 +29,72 @@ def fingerprint(value: object) -> str:
     ).hexdigest()
 
 
+class WindowClosedError(RuntimeError):
+    """No new request may start outside the approved execution window."""
+
+
+def error_metadata(exc: Exception) -> Record:
+    """Keep useful transport metadata without storing credentials or response bodies."""
+    result: Record = {"error": type(exc).__name__}
+    status = getattr(exc, "status_code", None)
+    if isinstance(status, int):
+        result["http_status"] = status
+    request_id = getattr(exc, "request_id", None)
+    if isinstance(request_id, str):
+        result["response_id"] = request_id
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", {})
+    retry_after = headers.get("Retry-After") if headers is not None else None
+    if isinstance(retry_after, str):
+        result["retry_after"] = retry_after
+    return result
+
+
 class Gateway:
     def __init__(
         self,
         interval: float = 13.0,
         enable_thinking: bool | None = None,
+        timeout: float = 300.0,
+        end_at: datetime | None = None,
     ) -> None:
         if interval < 13:
             raise ValueError("minimum interval is 13 seconds")
+        if timeout <= 0:
+            raise ValueError("timeout must be positive")
+        if end_at is not None and end_at.tzinfo is None:
+            raise ValueError("end_at requires a timezone")
         from openai import OpenAI
 
         self.client = OpenAI(
             api_key=os.environ["LITELLM_API_KEY"],
             base_url=BASE_URL,
             max_retries=0,
-            timeout=300.0,
+            timeout=timeout,
         )
+        self.timeout = timeout
+        self.end_at = end_at
         self.interval = interval
         self.enable_thinking = enable_thinking
         self.last_started: float | None = None
+
+    def protocol(self) -> Record:
+        return {
+            "enable_thinking": self.enable_thinking,
+            "timeout": self.timeout,
+            "interval": self.interval,
+        }
 
     def __call__(self, model: str, prompt: str, max_tokens: int) -> Record:
         if model not in MODELS:
             raise ValueError("model alias not in the approved project list")
         if self.last_started is not None:
             time.sleep(max(0.0, self.interval - (time.monotonic() - self.last_started)))
+        timeout = self.timeout
+        if self.end_at is not None:
+            remaining = (self.end_at - datetime.now(self.end_at.tzinfo)).total_seconds()
+            if remaining < timeout:
+                raise WindowClosedError("Insufficient time before the approved cutoff")
         self.last_started = time.monotonic()
         started = time.perf_counter()
         response = self.client.chat.completions.create(
@@ -89,6 +131,9 @@ def json_answer(reply: Record) -> Record:
     raw = reply.get("raw")
     if not isinstance(raw, str):
         raise ValueError("missing response content")
+    raw = raw.strip()
+    if raw.startswith("```json\n") and raw.endswith("\n```"):
+        raw = raw[len("```json\n") : -len("\n```")]
     value = json.loads(raw)
     if not isinstance(value, dict):
         raise ValueError("response must be a JSON object")

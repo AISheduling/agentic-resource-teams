@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 from nir_project.config import load_settings
@@ -31,13 +32,76 @@ def evaluate(
     for fid, row in gold.items():
         expected[fid] = validate_fragment(row)
         try:
-            if pred[fid].get("error"):
+            if pred[fid].get("error") or pred[fid].get("status") == "invalid_response":
                 raise ValueError("failed extraction")
             actual[fid] = validate(pred[fid]["relations"], row["text"])
         except (ValueError, KeyError, TypeError):
             errors.append(fid)
             actual[fid] = []
-    return {name: score(expected, actual, name == "strict") for name in ("basic", "strict")}, errors
+    return {
+        name: score(expected, actual, "strict" in name, name.startswith("normalized"))
+        for name in ("basic", "strict", "normalized_basic", "normalized_strict")
+    }, errors
+
+
+def diagnostics(gold: dict[str, Record], pred: dict[str, Record]) -> Record:
+    statuses: Counter[str] = Counter()
+    details: Counter[str] = Counter()
+    for fid, row in gold.items():
+        p = pred.get(fid)
+        if p is None:
+            statuses["missing"] += 1
+            continue
+        if p.get("error"):
+            statuses["failed"] += 1
+            details[str(p.get("error"))] += 1
+            continue
+        if p.get("status") == "invalid_response":
+            statuses["invalid_response"] += 1
+        else:
+            try:
+                validate(p["relations"], row["text"])
+            except (ValueError, KeyError, TypeError):
+                statuses["invalid_response"] += 1
+            else:
+                statuses["partial" if p.get("status") == "partial" else "valid"] += 1
+        for rejected in p.get("rejected_relations", []):
+            details[str(rejected["reason"])] += 1
+    n = len(gold)
+    expected = {fid: validate_fragment(row) for fid, row in gold.items()}
+    actual: dict[str, list[Record]] = {}
+    for fid, row in gold.items():
+        candidate = pred.get(fid, {})
+        if candidate.get("error") or candidate.get("status") == "invalid_response":
+            actual[fid] = []
+            continue
+        try:
+            actual[fid] = validate(candidate["relations"], row["text"])
+        except (ValueError, KeyError, TypeError):
+            actual[fid] = []
+    kinds = ("requires_labor", "requires_equipment", "requires_material", "has_labor_norm")
+    by_type = {}
+    for kind in kinds:
+        g = {fid: [r for r in rels if r["relation"] == kind] for fid, rels in expected.items()}
+        a = {fid: [r for r in rels if r["relation"] == kind] for fid, rels in actual.items()}
+        by_type[kind] = score(g, a, normalized=True)
+    return {
+        "expected": n,
+        "normalized_basic_by_relation_type": by_type,
+        "received": len(pred),
+        "status_counts": dict(statuses),
+        "error_detail_counts": dict(details),
+        "full_valid_rate": statuses["valid"] / n if n else None,
+        "usable_rate": (statuses["valid"] + statuses["partial"]) / n if n else None,
+        "coverage": len(pred) / n if n else None,
+        "complete": len(pred) == n,
+        "gold_review_status": dict(
+            Counter(str(row.get("review_status", "unspecified")) for row in gold.values())
+        ),
+        "gold_annotation_provenance": dict(
+            Counter(str(row.get("annotation_provenance", "unspecified")) for row in gold.values())
+        ),
+    }
 
 
 def main() -> None:
@@ -60,12 +124,29 @@ def main() -> None:
     settings = load_settings()
     gold, predicted = load(a.gold), load(a.predictions)
     metrics, errors = evaluate(gold, predicted)
+    audit = diagnostics(gold, predicted)
+    attempt_path = a.predictions.with_name(a.predictions.stem + ".attempts.jsonl")
+    attempt_rows = read_jsonl(attempt_path) if attempt_path.exists() else list(predicted.values())
+    if attempt_path.exists():
+        signatures = {r["run_signature"] for r in attempt_rows + list(predicted.values())}
+        if len(signatures) != 1 or any(r["fragment_id"] not in gold for r in attempt_rows):
+            raise ValueError("attempt journal does not match predictions")
+    audit["attempt_status_counts"] = dict(
+        Counter(str(row.get("status", "legacy")) for row in attempt_rows)
+    )
+    audit["reasoning_nonzero_rows"] = sum(
+        isinstance(r.get("reasoning_tokens"), (int, float)) and r["reasoning_tokens"] > 0
+        for r in attempt_rows
+    )
+    audit["transport_errors"] = dict(
+        Counter(
+            str(row.get("error")) for row in attempt_rows if row.get("status") == "transport_error"
+        )
+    )
     cost: Record = {
         "expected_rows": len(gold),
         "received_rows": len(predicted),
-        "recorded_attempts": sum(
-            isinstance(row.get("elapsed_seconds"), (int, float)) for row in predicted.values()
-        ),
+        "recorded_attempts": len(attempt_rows),
     }
     for field in (
         "elapsed_seconds",
@@ -74,9 +155,7 @@ def main() -> None:
         "total_tokens",
         "reasoning_tokens",
     ):
-        values = [
-            row[field] for row in predicted.values() if isinstance(row.get(field), (int, float))
-        ]
+        values = [row[field] for row in attempt_rows if isinstance(row.get(field), (int, float))]
         if values:
             cost[field] = sum(values)
             cost[f"{field}_reported_rows"] = len(values)
@@ -116,8 +195,19 @@ def main() -> None:
             }
         )
         mlflow.log_metric("invalid_or_failed", len(errors))
+        mlflow.log_metrics({f"diagnostic_{k}": v for k, v in audit["status_counts"].items()})
+        mlflow.log_metrics(
+            {
+                f"diagnostic_{k}": audit[k]
+                for k in ("coverage", "full_valid_rate", "usable_rate")
+                if audit[k] is not None
+            }
+        )
+        mlflow.set_tag("dataset_complete", str(audit["complete"]))
         mlflow.log_artifact(str(a.config))
         paths = [a.config, a.gold, a.predictions, Path("configs/corpus_map.json")]
+        if attempt_path.exists():
+            paths.append(attempt_path)
         paths += sorted(Path("configs/dictionaries").glob("*.json"))
         paths += [Path("configs/prompts/extraction.txt"), Path("uv.lock")]
         snapshot = json.loads(Path("configs/source_snapshot.json").read_text(encoding="utf-8"))
@@ -133,6 +223,7 @@ def main() -> None:
             seed=settings.seed,
             method=a.method,
             metrics=metrics,
+            diagnostics=audit,
             cost=cost,
             models=models,
             backends=backends,
