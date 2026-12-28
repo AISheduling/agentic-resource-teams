@@ -1,0 +1,9 @@
+{
+  "scope": "DEV source review; no TEST, no prediction-driven edits",
+  "work": "Use the main card work for ordinary narrative techniques and material consumption; use named local operation for labor graphs, normative rows, quality control, distinct preparation and delivery.",
+  "resources": "Include required workers, materials incorporated into construction, equipment and explicit labor costs. Exclude cargo as a material of transport and an object of removal as equipment of removal. Exclude unrelated document headings and mere prohibitions.",
+  "captions": "Include resources with an explicit work/use in the caption or an identified main work. Bare enumerations without work remain negative. Component detail needs independent adjudication.",
+  "norms": "Preserve each exact column value and unit; do not sum unlabeled components. Annotate both explicit values as separate labor-cost records when present. Role allocation remains unresolved.",
+  "context": "Prior operation inheritance allowed only for explicitly continued rows with local evidence. No inheritance of cargo, quantities or unrelated resources.",
+  "review": "Source-reviewed development reference. Independent expert adjudication remains outstanding. Report v9 reference metrics separately."
+}

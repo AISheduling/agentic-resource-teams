@@ -1,60 +1,78 @@
-# <Project name>
+# Source-grounded extraction of construction resource requirements
 
-[Русская версия](README.ru.md)
+A research prototype for identifying work–resource relations in masonry documents.
+B0, B1 and B2 use the same LLM with progressively enriched information; B3 uses local NLP rules.
+Retrieval (BM25, E5 vectors and hybrid RRF) and extraction are evaluated separately.
 
-Semester research project (NIR) started from the [lab template](https://github.com/Industrial-AI-Research-Lab/nir-project-template). Replace this paragraph with the purpose of the project: the question, the data, the expected result.
+## Setup
 
-## Quick start
+Python 3.12 and uv are required. Run commands from the repository root.
 
-```bash
-cp .env.example .env          # fill in the keys; .env is ignored
-uv sync                       # installs the package and the dev tools from uv.lock
-uvx pre-commit install        # gitleaks, large files, make check before every commit
-make check                    # ruff, mypy, pytest
-make run                      # one experiment: configs/smoke.yaml -> an MLflow run
-make mlflow                   # MLflow UI over the local mlflow.db
+```powershell
+uv sync --locked --extra gateway
+$env:PYTHONHASHSEED = "0"
+$env:PYTHONUTF8 = "1"
+$env:MLFLOW_DISABLE_TELEMETRY = "true"
+uv run python scripts/prepare_data.py
+uv run python scripts/run_experiment.py --dataset DEV120 --check
+uv run python scripts/run_experiment.py --dataset TEST40 --check
 ```
 
-Rename the package once: `make rename NAME=<your_package>`, then `uv lock`.
+The included PDFs and source-coordinate snapshots are used to verify the frozen corpus.
+The preparation command does not overwrite annotations or regenerate selected fragments.
 
-## Layout
+## Evaluate existing results (no API calls)
 
-```
-src/<package>/       code that is imported and tested: config.py, pipeline.py, __main__.py
-tests/               smoke test: the pipeline on a tiny input
-configs/             experiment configs (YAML)
-notebooks/           exploration; outputs may stay as a report of a result
-docs/adr/            decision log, one file per decision
-docs/meetings/       meeting records
-docs/reading-log.md  papers read
-data/                ignored; how to fetch the data is described below
-results/             tables and figures exported from code
-.github/             PR template, issue form for experiments, CODEOWNERS, CI
+```powershell
+uv run python scripts/evaluate.py --dataset DEV120
+uv run python scripts/evaluate.py --dataset TEST40
+uv run python scripts/run_experiment.py --dataset TEST40 --status
 ```
 
-## Data
+Supply `--output results/test40/metrics.json` to export the per-method and per-document report.
+The report distinguishes all saved predictions (including partial outputs) from the common completed subset.
+TEST40 is the original 40-fragment control set; prior development used its results, so it is not an independent holdout.
 
-Where the data lives and how to fetch it: <fill in>.
+## New experiments
 
-## Experiments
+Use a distinct run name. Archived results in the two split directories are read-only.
+For B3 (local; no provider credentials):
 
-Every run is recorded in MLflow (`MLFLOW_TRACKING_URI` in `.env`, the local `mlflow.db` by default). A results row is commit, config path, seed, run id, metrics.
+```powershell
+uv run python scripts/run_experiment.py --dataset TEST40 --methods B3 --run rules_check --execute
+```
 
-| commit | config | seed | run id | mse |
-|---|---|---|---|---|
+For LLM methods, set SELECTEL_API_KEY in the shell, never in the code or Git, and explicitly approve paid source transfer.
+
+```powershell
+$end = (Get-Date).AddHours(12).ToString("o")
+uv run python scripts/run_experiment.py --dataset TEST40 --methods B0 B1 B2 --run experiment --execute --approve-split --allow-source-transfer --end $end
+```
+
+Resume an interrupted new run using the same name and settings with a fresh cutoff. The archival SQLite databases and prompts are retained for offline provenance; do not resume them under a changed code manifest.
+Use `--status --run experiment` to inspect a separate run. MLflow records completed live experiments.
+
+## Retrieval
+
+Run BM25 in a committed checkout (the experiment records the Git commit):
+
+```powershell
+uv run python scripts/run_experiment.py retrieval --config configs/retrieval/bm25.yaml --output results/retrieval/bm25.json --pr 1
+```
+
+For vector retrieval or hybrid RRF, install the `vector` extra and make the configured embedding model available. The included retrieval configurations and relevance judgments are retained as a separate diagnostic experiment.
 
 ## Checks
 
-`make check` runs from three places: pre-commit on your machine, CI on every PR, the agent hook. Branch `<type>/<short-description>`, PR title `<type>: ...`; the types are feat, fix, refactor, docs, test, chore, exp.
+```powershell
+uv run pytest -q
+# Offline replay of archived LLM replies and local B3 predictions:
+uv run pytest tests/test_reproducibility.py
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+```
 
-## LLM assistants
+Ruff lint and formatting pass. The test suite has 96 passing tests and one strict expected failure for a known source-title regression. Strict Mypy checking passes with zero diagnostics across the source package, scripts, and tests. The full `make check` target passes, with the single known strict expected failure. The archived prediction replay and score checks pass without model API calls.
 
-Which agents you use and for what: <fill in>. Their instructions: [AGENTS.md](AGENTS.md); the shared lab rules are connected by `make overlay` ([nir-agent-overlay](https://github.com/Industrial-AI-Research-Lab/nir-agent-overlay)). You are responsible for code written with an agent.
-
-## Guides
-
-[Practice guides](https://github.com/Industrial-AI-Research-Lab/project-implementation-manual/blob/master/nir-requirements/recommendations/README.md) of the lab manual: papers, repository and code, task tracking, agent artifacts.
-
-## Licence
-
-The template is MIT. Choose the licence of your own code and replace LICENSE if needed.
+See `docs/experiment_report.md` for current results, validation and limitations. Original raw results, including the protocol metadata, have not been rewritten. The separate exploratory evaluation is retained in the original input archive, not used as the primary control set here.

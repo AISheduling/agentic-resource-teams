@@ -5,9 +5,9 @@ import re
 import time
 from pathlib import Path
 
+from nir_project.core.normalization import load_dictionary, normalize_unit, parse_number
+from nir_project.core.schema import validate
 from nir_project.data_io import Record, method_input, prediction_record, read_jsonl, write_jsonl
-from nir_project.extraction.normalization import load_dictionary, normalize_unit, parse_number
-from nir_project.extraction.schema import validate
 
 
 def extract_legacy(row: Record) -> list[Record]:

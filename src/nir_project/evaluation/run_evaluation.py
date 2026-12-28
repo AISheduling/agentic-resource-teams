@@ -9,9 +9,9 @@ from collections import Counter
 from pathlib import Path
 
 from nir_project.config import load_settings
+from nir_project.core.schema import validate, validate_fragment
 from nir_project.data_io import Record, read_jsonl
 from nir_project.evaluation.metrics import score
-from nir_project.extraction.schema import validate, validate_fragment
 
 
 def load(path: Path) -> dict[str, Record]:
@@ -209,7 +209,7 @@ def main() -> None:
         if attempt_path.exists():
             paths.append(attempt_path)
         paths += sorted(Path("configs/dictionaries").glob("*.json"))
-        paths += [Path("configs/prompts/extraction.txt"), Path("uv.lock")]
+        paths += [Path("configs/prompts/annotation.txt"), Path("uv.lock")]
         snapshot = json.loads(Path("configs/source_snapshot.json").read_text(encoding="utf-8"))
         mapping = json.loads(Path("configs/corpus_map.json").read_text(encoding="utf-8"))
         for filename in mapping.values():

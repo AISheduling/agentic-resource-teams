@@ -4,8 +4,8 @@ from collections import Counter
 from decimal import Decimal
 from typing import Any
 
-from nir_project.extraction.normalization import clean, normalize_name, normalize_unit
-from nir_project.extraction.schema import Record
+from nir_project.core.normalization import clean, normalize_name, normalize_unit
+from nir_project.core.schema import Record
 
 
 def freeze(value: Any) -> Any:

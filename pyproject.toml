@@ -50,7 +50,7 @@ select = ["E", "F", "I", "B", "UP", "N", "W", "SIM"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src", "tests"]
+files = ["src", "scripts", "tests"]
 strict = true
 ignore_missing_imports = true
 

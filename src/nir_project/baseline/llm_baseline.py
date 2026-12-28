@@ -16,13 +16,13 @@ from nir_project.baseline.gateway import (
     error_metadata,
     json_answer,
 )
+from nir_project.core.normalization import load_dictionary
+from nir_project.core.schema import normalize_representation, validate
 from nir_project.data_io import Record, method_input, prediction_record, read_jsonl, write_jsonl
-from nir_project.extraction.normalization import load_dictionary
-from nir_project.extraction.schema import normalize_representation, validate
 
 
 def prepare(rows: list[Record], configuration: str) -> list[Record]:
-    prompt = Path("configs/prompts/extraction.txt").read_text(encoding="utf-8")
+    prompt = Path("configs/prompts/annotation.txt").read_text(encoding="utf-8")
     if configuration != "B0":
         names = (
             ["general"]
