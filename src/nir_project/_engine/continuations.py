@@ -142,6 +142,10 @@ def chain(doc: str, page: int, raw: Record) -> None | Record:
     else:
         return None
     steps.reverse()
+    return finish_chain(steps)
+
+
+def finish_chain(steps: list[Record]) -> Record | None:
     if len(steps) < 2:
         return None
     anchor = steps[0]["text"]

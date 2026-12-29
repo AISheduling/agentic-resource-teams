@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sqlite3
 from collections.abc import Callable
 
@@ -20,16 +21,22 @@ from nir_project._engine.continuations import continuation_guard, continuation_s
 from nir_project._engine.contracts import RuntimeNamespace
 from nir_project._engine.reconciliation import reconcile, resolve_item
 from nir_project._engine.response_parser import bind_parser
+from nir_project._engine.source_consistency import repair
+from nir_project._engine.source_rows import enrich as source_enrich
+from nir_project._engine.source_rows import model_context
 from nir_project.baseline.gateway import Sender
 from nir_project.data_io import Record
 
 MODEL_CONTEXT = ContextVar("v1912_model_context", default=True)
 
 
-def configure(parallel: bool = False) -> tuple[RuntimeNamespace, RuntimeNamespace]:
+def configure(
+    parallel: bool = False, source_repair: bool = False
+) -> tuple[RuntimeNamespace, RuntimeNamespace]:
     if not getattr(base_runtime, "_v1912_installed", False):
         base_runtime.parse = bind_parser(base_runtime)
     v, p = previous.configure(parallel)
+    v._source_repair_enabled = source_repair
     if getattr(v, "_v1912_installed", False):
         return v, p
     v._v1912_installed = True
@@ -43,9 +50,40 @@ def configure(parallel: bool = False) -> tuple[RuntimeNamespace, RuntimeNamespac
 
     def segments(row: Record) -> list[Record]:
         cs = old_segments(row)
-        return enrich(v.method_input(row), cs) if MODEL_CONTEXT.get() else cs
+        if not MODEL_CONTEXT.get():
+            return cs
+        source = v.method_input(row)
+        cs = enrich(source, cs)
+        return model_context(source, cs) if v._source_repair_enabled else cs
 
     v.segments = table_roles.segments = segments
+    old_prompt: Callable[..., str] = v.prompt
+
+    def scoped_prompt(
+        row: Record,
+        method: str,
+        review: bool = False,
+        draft: list[Record] | None = None,
+        phase: str | None = None,
+        inventory: Record | None = None,
+    ) -> str:
+        raw = old_prompt(row, method, review, draft, phase, inventory)
+        if method == "B3" or not v._source_repair_enabled:
+            return raw
+        scopes = {
+            str(c["span"]): c["source_operation_scope"]
+            for c in segments(row)
+            if c.get("source_operation_scope") and c["kind"] != "non_assertion"
+        }
+        if not scopes:
+            return raw
+        prefix, payload = raw.rsplit("\n", 1)
+        obj = json.loads(payload)
+        obj["source_operation_scopes"] = scopes
+        return prefix + "\n" + json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+    v.prompt = scoped_prompt
+
     v.continuation_policy = continuation_guard
     before_support: Callable[..., bool] = v.entity_supported
 
@@ -111,6 +149,23 @@ def configure(parallel: bool = False) -> tuple[RuntimeNamespace, RuntimeNamespac
             "Проверь каждый несвязанный ресурс, отклонённую пару и локальные столбцы; "
             "не сочетай все работы со всеми ресурсами. Сохраняй вариант и характеристики."
         )
+        if v._source_repair_enabled:
+            if "source_operation_scopes" in obj:
+                obj["source_operation_scopes"] = {
+                    k: scope for k, scope in obj["source_operation_scopes"].items() if k in group
+                }
+            obj["source_consistency_policy"] = (
+                "Различай объем всего объекта, единицу работы, норму расхода и количество ресурса. "
+                "Не умножай норму на объем работ. В таблице не заполняй пустые ячейки из другой строки. "
+                "В явно описанном сложном процессе сохраняй связь с основной работой и детали этапа; "
+                "самостоятельные операции не объединяй. Не создавай повторную связь с тем же ресурсом "
+                "из той же строки при Recovery. Различай самостоятельные нормы, марки и варианты. "
+                "Учитывай инструменты из явного перечня, не добавляй неподтвержденные ресурсы. "
+                "В source_operation_scope заголовок карты задает основную работу, раздел задает этап. "
+                "В графике трудового процесса самостоятельные операции не объединяй. "
+                "К-1 и К-2 — идентификаторы работников, не разряды и не количество; сверяй roster текущей карты. "
+                "Условия записывай с сохранением отрицания, периода, границ и единиц; не переноси условия между этапами."
+            )
         return obj
 
     runner.local_payload = local_payload
@@ -143,7 +198,14 @@ def configure(parallel: bool = False) -> tuple[RuntimeNamespace, RuntimeNamespac
             result = reconcile(v, row, result, attempts, method)
             result["v1912_unlinked_review"] = decisions
             result["v1912_unlinked_pending"] = failures
+            chunks: list[Record] = []
+            if v._source_repair_enabled:
+                chunks = source_enrich(v.method_input(row), v.segments(v.method_input(row)))
+                result = repair(row, chunks, result)
+                result["source_consistency_before_attributes"] = result["source_consistency_audit"]
             result = review(v, runner, db, method, row, model, send, result)
+            if v._source_repair_enabled:
+                result = repair(row, chunks, result)
             if failures:
                 result["execution_status"] = result["status"] = "partial"
             return result
@@ -165,6 +227,11 @@ def configure(parallel: bool = False) -> tuple[RuntimeNamespace, RuntimeNamespac
             "response_parser.py",
             "adjudication.py",
             "runtime.py",
+            "source_consistency.py",
+            "source_rows.py",
+            "operation_hierarchy.py",
+            "alternative_guard.py",
+            "masonry_recovery.py",
         ):
             path = Path("src/nir_project/_engine") / name
             m["hashes"][path.as_posix()] = v.sha(path)

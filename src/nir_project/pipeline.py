@@ -142,6 +142,7 @@ def new_manifest(
     # Original prompt/audit keys remain unchanged to preserve model inputs.
     config.update(
         protocol="source-grounded-extraction",
+        source_consistency="pdf-row-masonry-recovery-v3",
         dataset=dataset,
         source_sha256=digest(source),
         provider="selectel",
@@ -246,7 +247,7 @@ def main() -> None:
     args = parser.parse_args()
     require(args.run is None or re.fullmatch(r"[a-zA-Z0-9_-]{1,48}", args.run), "Invalid run")
     require(1 <= args.max_calls <= 2400, "Invalid call cap")
-    v, p = configure(parallel=True)
+    v, p = configure(parallel=True, source_repair=True)
     source, rows = load_split(args.dataset)
     if args.sha256:
         require(digest(source) == args.sha256.lower(), "Split hash mismatch")
