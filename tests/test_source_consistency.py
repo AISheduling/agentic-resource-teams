@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
+import pytest
+
+from nir_project._engine.operation_frames import edge
 from nir_project._engine.source_consistency import (
     compatible_values,
     identity,
@@ -12,13 +16,14 @@ from nir_project._engine.source_consistency import (
     repair,
 )
 from nir_project._engine.source_rows import (
+    enrich,
     header_bridge,
     outer_maps,
     source_pages,
     source_row,
     volume_maps,
 )
-from nir_project.data_io import Record
+from nir_project.data_io import Record, method_input
 from nir_project.extraction import configure
 from nir_project.pipeline import load_split, read_predictions
 
@@ -117,15 +122,43 @@ def test_dedup_never_merges_distinct_rows_or_conflicting_attributes() -> None:
     assert a["resource"]["count"] == 2
 
 
-def test_offline_pass_preserves_frozen_quotes_and_execution_status() -> None:
+@pytest.mark.parametrize("status", ["completed", "partial"])
+def test_repair_keeps_source_quote_and_status(status: str) -> None:
+    """Exercise repair and repeated application even without historical replies."""
+    from nir_project.core.pdf_layout import pages
+
+    doc = "SRC.LABOR_7353"
+    quote = "Каменщик К-2 лопатой разравнивает грядку раствора для образования постели"
+    start = pages()[doc, 19].index(quote)
+    source: Record = {
+        "doc_id": doc,
+        "page": 19,
+        "text": quote,
+        "text_locator": {"doc_id": doc, "page": 19, "start": start, "end": start + len(quote)},
+    }
+    chunk = {"kind": "prose", "quote": quote, "start": 0, "end": len(quote)}
+    relation = edge("разравнивание раствора", "лопата", "equipment", quote)
+    before: Record = {"execution_status": status, "relations": [relation]}
+    original = copy.deepcopy(before)
+    after = repair(source, [chunk], before)
+    assert before == original
+    assert after["execution_status"] == status
+    assert any(
+        r["quote"] == quote and r["resource"]["name"] == "лопата" for r in after["relations"]
+    )
+    assert all(r["quote"] in source["text"] for r in after["relations"])
+    assert repair(source, [chunk], after)["relations"] == after["relations"]
+
+
+@pytest.mark.parametrize("dataset", ["DEV120"])
+def test_offline_pass_preserves_frozen_quotes_and_execution_status(
+    dataset: str, archive_dir: Path
+) -> None:
     v, _ = configure()
-    from pathlib import Path
-
-    from nir_project._engine.source_rows import enrich
-    from nir_project.data_io import method_input
-
-    _, rows = load_split("DEV120")
-    pred = read_predictions(Path("results/dev120/B2.jsonl"))
+    _, rows = load_split(dataset)
+    path = archive_dir / "B2.jsonl"
+    pred = read_predictions(path)
+    assert set(pred) == {row["fragment_id"] for row in rows}, f"Incomplete archive: {path}"
     for row in rows:
         source = method_input(row)
         before = pred[row["fragment_id"]]

@@ -18,10 +18,12 @@ uv run python scripts/run_experiment.py --dataset DEV120 --check
 uv run python scripts/run_experiment.py --dataset TEST40 --check
 ```
 
-The included PDFs and source-coordinate snapshots are used to verify the frozen corpus.
+The repository includes frozen source text and coordinate snapshots. If original PDFs are present in `data/sources/`, the preparation command also prints their checksums.
 The preparation command does not overwrite annotations or regenerate selected fragments.
 
 ## Evaluate existing results (no API calls)
+
+The commands below require saved results in `results/dev120/` and `results/test40/`. They are not shipped with a clean checkout.
 
 ```powershell
 uv run python scripts/evaluate.py --dataset DEV120
@@ -64,15 +66,32 @@ For vector retrieval or hybrid RRF, install the `vector` extra and make the conf
 
 ## Checks
 
+CI runs `uv sync --locked` followed by `make check`. On Windows with the project environment
+already installed, use the equivalent commands from PowerShell:
+
 ```powershell
-uv run pytest -q
-# Offline replay of archived LLM replies and local B3 predictions:
-uv run pytest tests/test_reproducibility.py
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy
+$env:PYTHONHASHSEED = "0"
+$env:MLFLOW_DISABLE_TELEMETRY = "true"
+uv run --no-sync ruff format --check .
+uv run --no-sync ruff check .
+uv run --no-sync mypy
+uv run --no-sync pytest -rs
 ```
 
-Ruff lint and formatting pass. The test suite has 96 passing tests and one strict expected failure for a known source-title regression. Strict Mypy checking passes with zero diagnostics across the source package, scripts, and tests. The full `make check` target passes, with the single known strict expected failure. The archived prediction replay and score checks pass without model API calls.
+A clean checkout checks the frozen annotations, compares B3 relations with the archived
+fingerprints for both splits, and tests B0, B1 and B2 with local mock responses.
+Only tests that read historical results skip when the corresponding archive is absent.
+The known source-title word-order regression remains a strict expected failure.
+
+To replay the original experiments offline, point `NIR_ARCHIVE_DIR` to the original results
+root containing `dev120/` and `test40/`, each with `B0.jsonl` through `B3.jsonl`,
+`metrics.json` and `state.sqlite`. The default root is `results/`. Named subdirectories
+under `runs/` are separate experiments. An explicit missing archive or incomplete split
+fails validation. Keep these files outside version control.
+
+```powershell
+$env:NIR_ARCHIVE_DIR = "D:\path\to\original\results"
+try { uv run --no-sync pytest -rs } finally { Remove-Item Env:NIR_ARCHIVE_DIR }
+```
 
 See `docs/experiment_report.md` for current results, validation and limitations. Original raw results, including the protocol metadata, have not been rewritten. The separate exploratory evaluation is retained in the original input archive, not used as the primary control set here.

@@ -72,11 +72,13 @@ def send(model: str, prompt: str, max_tokens: int) -> dict[str, object]:
 
 with sqlite3.connect(Path(sys.argv[1])) as db:
     v.init(db)
-    result = p.run_one(db, "B2", row, "mock", send)
-    assert result["execution_status"] == "completed", result.get("v1912_unlinked_pending")
-    assert result["relations"] and any("sources" in c for c in calls)
-    assert result["v1912_attribute_audit"]
-    n = len(calls)
-    again = p.run_one(db, "B2", row, "mock", send)
-    assert len(calls) == n, (n, len(calls))
-    assert again["relations"] == result["relations"]
+    for method in ("B0", "B1", "B2"):
+        calls.clear()
+        result = p.run_one(db, method, row, "mock", send)
+        assert result["execution_status"] == "completed", result.get("v1912_unlinked_pending")
+        assert result["relations"] and any("sources" in c for c in calls)
+        assert result["v1912_attribute_audit"]
+        n = len(calls)
+        again = p.run_one(db, method, row, "mock", send)
+        assert len(calls) == n, (method, n, len(calls))
+        assert again["relations"] == result["relations"]

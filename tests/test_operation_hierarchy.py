@@ -45,7 +45,7 @@ def test_cross_page_graph_scope_does_not_inherit_duration() -> None:
     chunk["source_structure"] = source_row(row, chunk)
     scope = card_scope(row, chunk)
     assert scope and scope["title"]["page"] == 11
-    rel = {
+    rel: Record = {
         "work": {"name": "раскладка облицовочного кирпича", "attributes": {}},
         "resource": {"type": "labor", "name": "каменщик К-2", "grade": None},
         "quote": quote,
@@ -61,7 +61,7 @@ def test_cross_page_graph_scope_does_not_inherit_duration() -> None:
 def test_named_step_and_card_proof_are_separate() -> None:
     quote = "Каменщик К-2 лопатой разравнивает грядку раствора для образования постели"
     row, chunk = chunk_for(19, quote)
-    rel = {
+    rel: Record = {
         "work": {"name": "разравнивание раствора", "attributes": {}},
         "resource": {"type": "equipment", "name": "лопата"},
         "quote": quote,
