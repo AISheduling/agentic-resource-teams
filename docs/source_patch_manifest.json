@@ -1,0 +1,107 @@
+{
+  "src/nir_project/_engine/assembly.py": {
+    "original_sha256": "8a7462acf22a4d950040abdf3c43f3ff4012f3cc268836df5bab18ac98f3ccec",
+    "previous_patch_sha256": "5abad6896109592952df55e87ef0859b32c3040a9f7efe9846a3b3e7096acbe3",
+    "patched_sha256": "d41c4de6d4c08cdaf21f6cf62ee60dbaea6385c40e5b1e69ad61a2b7d45a4cbe"
+  },
+  "src/nir_project/_engine/continuations.py": {
+    "original_sha256": "31702e960ffd975f023f10dd4849fcbd53708acad934a61c1070853e8ee6f9c3",
+    "previous_patch_sha256": "6ee373ef5058610c06b477c5f5d59d995e2b749552863e0f988c3213759043d0",
+    "patched_sha256": "6ee373ef5058610c06b477c5f5d59d995e2b749552863e0f988c3213759043d0"
+  },
+  "src/nir_project/_engine/source_consistency.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "51657baf7daa1554e665325d4f6ca4fba2cd4f685af64e400277e798c0cd20de",
+    "patched_sha256": "33cfb607f20dc4cb55514a0bccc8f3b10d614eda1b23fd8aa3f91b219495aa31"
+  },
+  "src/nir_project/_engine/source_rows.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "59551f8436ca24d1abc9f4fd4baa04590288861a93b44b0ca7c6c0f1d9139335",
+    "patched_sha256": "59551f8436ca24d1abc9f4fd4baa04590288861a93b44b0ca7c6c0f1d9139335"
+  },
+  "src/nir_project/pipeline.py": {
+    "original_sha256": "1f58f79277174761a48023f2d53dbfaff3aeffe3997c4180770e6ec4782b39bb",
+    "previous_patch_sha256": "040388672dc57e67de05709f8c3c1f6731b3bffa35248a81e3e26bb96d16cc13",
+    "patched_sha256": "c5b2494400757b5f9f25b5a5a5c883c2070eb6ea8b5f4ef083738190ef0921a2"
+  },
+  "scripts/export_source_tables.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "ac415f58ab8167e5e93e180e6c2fc26021a67d847e1b18db1da9fe3416288ad2",
+    "patched_sha256": "ac415f58ab8167e5e93e180e6c2fc26021a67d847e1b18db1da9fe3416288ad2"
+  },
+  "scripts/replay_source_consistency.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "472912ec0c360df9c4e3e6f14567558fc7544ca97aa397e6631fa4c35a4d130f",
+    "patched_sha256": "472912ec0c360df9c4e3e6f14567558fc7544ca97aa397e6631fa4c35a4d130f"
+  },
+  "tests/test_source_consistency.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "5a372a0747daccf9ca3aae6d90d0550457758c093ad94c949e5d2222e9197eb4",
+    "patched_sha256": "ac7038ddcee6f852dce742a83d6e60378653c4ef4874af0c972df1a9f6386957"
+  },
+  "docs/source_consistency_patch.md": {
+    "original_sha256": null,
+    "previous_patch_sha256": "f7e215bff1216b11e89e55ced294e4304cccb04da9b64e2dc4fc8175c99f4a47",
+    "patched_sha256": "f7e215bff1216b11e89e55ced294e4304cccb04da9b64e2dc4fc8175c99f4a47"
+  },
+  "docs/source_consistency_offline.json": {
+    "original_sha256": null,
+    "previous_patch_sha256": "f870aa1f85a749bcfbaf57a2ae5e68e9258e7a2a69739bba030eb8b5a8ca0426",
+    "patched_sha256": "f870aa1f85a749bcfbaf57a2ae5e68e9258e7a2a69739bba030eb8b5a8ca0426"
+  },
+  "docs/source_tables_proof.json": {
+    "original_sha256": null,
+    "previous_patch_sha256": "9fcbec78057f1851171f71d872829e986b5be86024697461b55e44a84eec8fd4",
+    "patched_sha256": "9fcbec78057f1851171f71d872829e986b5be86024697461b55e44a84eec8fd4"
+  },
+  "src/nir_project/_engine/operation_hierarchy.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "fd096730375e6f21a22effd167aa88950aa5d14bad9e75b08a87cb76234b5d99",
+    "patched_sha256": "fd096730375e6f21a22effd167aa88950aa5d14bad9e75b08a87cb76234b5d99"
+  },
+  "src/nir_project/_engine/alternative_guard.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "75d99a685eca1a804c90abd6681dc6636086a3d2957b51487c89fa02a970a79e",
+    "patched_sha256": "75d99a685eca1a804c90abd6681dc6636086a3d2957b51487c89fa02a970a79e"
+  },
+  "tests/test_operation_hierarchy.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": "744e7a96a915d50fc9624c0873a65c432aa6f7a819448bdfd1caf57e0a2e4a20",
+    "patched_sha256": "744e7a96a915d50fc9624c0873a65c432aa6f7a819448bdfd1caf57e0a2e4a20"
+  },
+  "docs/operation_hierarchy_patch.md": {
+    "original_sha256": null,
+    "previous_patch_sha256": "9273aff87723b75374c57d216c593dbee9101b9c90feb75b6ae28cf91fc69bd3",
+    "patched_sha256": "9273aff87723b75374c57d216c593dbee9101b9c90feb75b6ae28cf91fc69bd3"
+  },
+  "docs/operation_hierarchy_offline.json": {
+    "original_sha256": null,
+    "previous_patch_sha256": "ced3a56e8f96d9c32c6d2413969ae14a86faf2b163c1301e700a2ab972a8a627",
+    "patched_sha256": "ced3a56e8f96d9c32c6d2413969ae14a86faf2b163c1301e700a2ab972a8a627"
+  },
+  "src/nir_project/_engine/masonry_recovery.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": null,
+    "patched_sha256": "537e402de3588d2e562ae4e58be58127ff3ae917c940903a244d8d4d73c592ad"
+  },
+  "tests/test_masonry_recovery.py": {
+    "original_sha256": null,
+    "previous_patch_sha256": null,
+    "patched_sha256": "90d74983c444f3d77f7a9503abecd78bbe0bb59afcf1d261702b954c5207c0bb"
+  },
+  "docs/masonry_recovery_patch.md": {
+    "original_sha256": null,
+    "previous_patch_sha256": null,
+    "patched_sha256": "47f268821675b21f9bd45a359d0100dfe518945dac2e79742f91339ff08ac2b4"
+  },
+  "docs/masonry_recovery_offline.json": {
+    "original_sha256": null,
+    "previous_patch_sha256": null,
+    "patched_sha256": "16267f98564fd4e795ff9e1a28d0478b3fdeb5b9dc0ef760042301562d94402c"
+  },
+  "docs/masonry_context_conflicts.json": {
+    "original_sha256": null,
+    "previous_patch_sha256": null,
+    "patched_sha256": "1656a2041188b61900da228e9ab8482c3591c94c64902a8484a3f36e91310f59"
+  }
+}

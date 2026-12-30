@@ -1,0 +1,2680 @@
+{
+  "shared_resource": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "Маляр грунтует дверь и окрашивает дверь одной кистью."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "грунтовка двери"
+          },
+          {
+            "id": "W2",
+            "span": 1,
+            "name": "окраска двери"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "маляр",
+            "type": "labor"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "кисть",
+            "type": "equipment"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          },
+          {
+            "work_id": "W2",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W2",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "Маляр грунтует дверь и окрашивает дверь одной кистью."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "грунтовка двери"
+            },
+            {
+              "id": "W2",
+              "span": 1,
+              "name": "окраска двери"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "маляр",
+              "type": "labor"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "кисть",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            },
+            {
+              "work_id": "W2",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W2",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          },
+          {
+            "span": 1,
+            "work_id": "W2",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W2",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "Маляр грунтует дверь и окрашивает дверь одной кистью."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "грунтовка двери"
+            },
+            {
+              "id": "W2",
+              "span": 1,
+              "name": "окраска двери"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "маляр",
+              "type": "labor"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "кисть",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            },
+            {
+              "work_id": "W2",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "грунтовка двери",
+            "name": "маляр",
+            "type": "labor",
+            "origin": "primary"
+          },
+          {
+            "id": 2,
+            "edge_uid": "E2",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2",
+            "work": "грунтовка двери",
+            "name": "кисть",
+            "type": "equipment",
+            "origin": "primary"
+          },
+          {
+            "id": 3,
+            "edge_uid": "E3",
+            "span": 1,
+            "work_id": "W2",
+            "resource_id": "R1",
+            "work": "окраска двери",
+            "name": "маляр",
+            "type": "labor",
+            "origin": "primary"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [
+          {
+            "span": 1,
+            "work_id": "W2",
+            "resource_id": "R2"
+          }
+        ],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "labor_graph": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "labor_graph",
+            "cells": {
+              "row": "2",
+              "operation": "Кладка пробного столба",
+              "performers": "Каменщик К-1 Каменщик К-2",
+              "duration_min": "3,0 2,0",
+              "labor_cost_person_min": "5,0"
+            }
+          }
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "кладка пробного столба"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "каменщик",
+            "type": "labor",
+            "mention": "Каменщик К-1"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "затраты труда",
+            "type": "norm"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "labor_graph",
+            "cells": {
+              "row": "2",
+              "operation": "Кладка пробного столба",
+              "performers": "Каменщик К-1 Каменщик К-2",
+              "duration_min": "3,0 2,0",
+              "labor_cost_person_min": "5,0"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "кладка пробного столба"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "каменщик",
+              "type": "labor",
+              "mention": "Каменщик К-1"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "затраты труда",
+              "type": "norm"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "count": 2
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2",
+            "quantity": 5,
+            "unit": "чел.-мин"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "labor_graph",
+            "cells": {
+              "row": "2",
+              "operation": "Кладка пробного столба",
+              "performers": "Каменщик К-1 Каменщик К-2",
+              "duration_min": "3,0 2,0",
+              "labor_cost_person_min": "5,0"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "кладка пробного столба"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "каменщик",
+              "type": "labor",
+              "mention": "Каменщик К-1"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "затраты труда",
+              "type": "norm"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "кладка пробного столба",
+            "name": "каменщик",
+            "type": "labor",
+            "origin": "primary",
+            "count": 2
+          },
+          {
+            "id": 2,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2",
+            "quantity": 5,
+            "unit": "чел.-мин",
+            "work": "кладка пробного столба",
+            "name": "затраты труда",
+            "type": "norm",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "materials": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials",
+            "cells": {
+              "row": "1",
+              "material": "Плитка керамическая",
+              "brand": "по проекту",
+              "unit": "м²",
+              "quantity": "12,5"
+            }
+          },
+          "2": {
+            "kind": "materials",
+            "cells": {
+              "row": "2",
+              "material": "Клей плиточный",
+              "unit": "кг",
+              "quantity": "24"
+            }
+          }
+        },
+        "main_work": "облицовка пола"
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "облицовка пола"
+          },
+          {
+            "id": "W2",
+            "span": 2,
+            "name": "облицовка пола"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "плитка керамическая",
+            "type": "material"
+          },
+          {
+            "id": "R2",
+            "span": 2,
+            "name": "клей плиточный",
+            "type": "material"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W2",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials",
+            "cells": {
+              "row": "1",
+              "material": "Плитка керамическая",
+              "brand": "по проекту",
+              "unit": "м²",
+              "quantity": "12,5"
+            }
+          },
+          "2": {
+            "kind": "materials",
+            "cells": {
+              "row": "2",
+              "material": "Клей плиточный",
+              "unit": "кг",
+              "quantity": "24"
+            }
+          }
+        },
+        "main_work": "облицовка пола",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "облицовка пола"
+            },
+            {
+              "id": "W2",
+              "span": 2,
+              "name": "облицовка пола"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "плитка керамическая",
+              "type": "material"
+            },
+            {
+              "id": "R2",
+              "span": 2,
+              "name": "клей плиточный",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W2",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "quantity": 12.5,
+            "unit": "м²"
+          },
+          {
+            "span": 2,
+            "work_id": "W2",
+            "resource_id": "R2",
+            "quantity": 24,
+            "unit": "кг"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials",
+            "cells": {
+              "row": "1",
+              "material": "Плитка керамическая",
+              "brand": "по проекту",
+              "unit": "м²",
+              "quantity": "12,5"
+            }
+          },
+          "2": {
+            "kind": "materials",
+            "cells": {
+              "row": "2",
+              "material": "Клей плиточный",
+              "unit": "кг",
+              "quantity": "24"
+            }
+          }
+        },
+        "main_work": "облицовка пола",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "облицовка пола"
+            },
+            {
+              "id": "W2",
+              "span": 2,
+              "name": "облицовка пола"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "плитка керамическая",
+              "type": "material"
+            },
+            {
+              "id": "R2",
+              "span": 2,
+              "name": "клей плиточный",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W2",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "quantity": 12.5,
+            "unit": "м²",
+            "work": "облицовка пола",
+            "name": "плитка керамическая",
+            "type": "material",
+            "origin": "primary"
+          },
+          {
+            "id": 2,
+            "edge_uid": "I1",
+            "span": 2,
+            "work_id": "W2",
+            "resource_id": "R2",
+            "quantity": 24,
+            "unit": "кг",
+            "work": "облицовка пола",
+            "name": "клей плиточный",
+            "type": "material",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "materials_per_m3": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials_per_m3",
+            "cells": {
+              "row": "5",
+              "material": "Щебень",
+              "brand": "по проекту",
+              "unit": "кг",
+              "quantity": "800"
+            }
+          }
+        },
+        "main_work": "бетонирование колонн"
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "бетонирование колонн"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "щебень",
+            "type": "material"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials_per_m3",
+            "cells": {
+              "row": "5",
+              "material": "Щебень",
+              "brand": "по проекту",
+              "unit": "кг",
+              "quantity": "800"
+            }
+          }
+        },
+        "main_work": "бетонирование колонн",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "бетонирование колонн"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "щебень",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "quantity": 800,
+            "unit": "кг",
+            "per_quantity": 1,
+            "per_unit": "м³"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials_per_m3",
+            "cells": {
+              "row": "5",
+              "material": "Щебень",
+              "brand": "по проекту",
+              "unit": "кг",
+              "quantity": "800"
+            }
+          }
+        },
+        "main_work": "бетонирование колонн",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "бетонирование колонн"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "щебень",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "quantity": 800,
+            "unit": "кг",
+            "per_quantity": 1,
+            "per_unit": "м³",
+            "work": "бетонирование колонн",
+            "name": "щебень",
+            "type": "material",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "equipment": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "equipment",
+            "cells": {
+              "row": "1",
+              "equipment": "Рулетка",
+              "model": "тип А",
+              "unit": "шт",
+              "quantity": "2"
+            }
+          }
+        },
+        "main_work": "разметка площадки"
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "разметка площадки"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "рулетка",
+            "type": "equipment"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "equipment",
+            "cells": {
+              "row": "1",
+              "equipment": "Рулетка",
+              "model": "тип А",
+              "unit": "шт",
+              "quantity": "2"
+            }
+          }
+        },
+        "main_work": "разметка площадки",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "разметка площадки"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "рулетка",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "count": 2
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "equipment",
+            "cells": {
+              "row": "1",
+              "equipment": "Рулетка",
+              "model": "тип А",
+              "unit": "шт",
+              "quantity": "2"
+            }
+          }
+        },
+        "main_work": "разметка площадки",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "разметка площадки"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "рулетка",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "count": 2,
+            "work": "разметка площадки",
+            "name": "рулетка",
+            "type": "equipment",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "labor_norm": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "labor_norm",
+            "cells": {
+              "row": "3",
+              "operation": "Установка дверных блоков",
+              "unit": "1 блок",
+              "work_quantity": "10",
+              "time_norm": "0,5",
+              "labor_cost_person_hour": "5"
+            }
+          }
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "установка дверных блоков"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "затраты труда",
+            "type": "norm"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "labor_norm",
+            "cells": {
+              "row": "3",
+              "operation": "Установка дверных блоков",
+              "unit": "1 блок",
+              "work_quantity": "10",
+              "time_norm": "0,5",
+              "labor_cost_person_hour": "5"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "установка дверных блоков"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "затраты труда",
+              "type": "norm"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "quantity": 5,
+            "unit": "чел.-ч"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "labor_norm",
+            "cells": {
+              "row": "3",
+              "operation": "Установка дверных блоков",
+              "unit": "1 блок",
+              "work_quantity": "10",
+              "time_norm": "0,5",
+              "labor_cost_person_hour": "5"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "установка дверных блоков"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "затраты труда",
+              "type": "norm"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "quantity": 5,
+            "unit": "чел.-ч",
+            "work": "установка дверных блоков",
+            "name": "затраты труда",
+            "type": "norm",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "quality_control": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "quality_control",
+            "cells": {
+              "parameter": "Вертикальность колонны",
+              "method_and_tools": "отвес, визуальный осмотр",
+              "period": "после монтажа",
+              "performers": "мастер",
+              "tolerance": "5 мм"
+            }
+          }
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "контроль вертикальности колонны"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "отвес",
+            "type": "equipment"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "мастер",
+            "type": "labor"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "quality_control",
+            "cells": {
+              "parameter": "Вертикальность колонны",
+              "method_and_tools": "отвес, визуальный осмотр",
+              "period": "после монтажа",
+              "performers": "мастер",
+              "tolerance": "5 мм"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "контроль вертикальности колонны"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "отвес",
+              "type": "equipment"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "мастер",
+              "type": "labor"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "quality_control",
+            "cells": {
+              "parameter": "Вертикальность колонны",
+              "method_and_tools": "отвес, визуальный осмотр",
+              "period": "после монтажа",
+              "performers": "мастер",
+              "tolerance": "5 мм"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "контроль вертикальности колонны"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "отвес",
+              "type": "equipment"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "мастер",
+              "type": "labor"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "контроль вертикальности колонны",
+            "name": "отвес",
+            "type": "equipment",
+            "origin": "primary"
+          },
+          {
+            "id": 2,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2",
+            "work": "контроль вертикальности колонны",
+            "name": "мастер",
+            "type": "labor",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "partial": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials",
+            "cells": {
+              "row": "3",
+              "material": "Песок",
+              "unit": "кг"
+            },
+            "partial": true,
+            "incomplete_columns": [
+              "quantity"
+            ]
+          }
+        },
+        "main_work": "устройство основания"
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "устройство основания"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "песок",
+            "type": "material"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials",
+            "cells": {
+              "row": "3",
+              "material": "Песок",
+              "unit": "кг"
+            },
+            "partial": true,
+            "incomplete_columns": [
+              "quantity"
+            ]
+          }
+        },
+        "main_work": "устройство основания",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "устройство основания"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "песок",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "materials",
+            "cells": {
+              "row": "3",
+              "material": "Песок",
+              "unit": "кг"
+            },
+            "partial": true,
+            "incomplete_columns": [
+              "quantity"
+            ]
+          }
+        },
+        "main_work": "устройство основания",
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "устройство основания"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "песок",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "устройство основания",
+            "name": "песок",
+            "type": "material",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "work_volume": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "work_volume",
+            "cells": {
+              "row": "4",
+              "operation": "Подача дверных блоков башенным краном",
+              "unit": "шт",
+              "work_quantity": "20"
+            }
+          }
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "подача дверных блоков"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "башенный кран",
+            "type": "equipment"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "work_volume",
+            "cells": {
+              "row": "4",
+              "operation": "Подача дверных блоков башенным краном",
+              "unit": "шт",
+              "work_quantity": "20"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "подача дверных блоков"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "башенный кран",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": {
+            "kind": "work_volume",
+            "cells": {
+              "row": "4",
+              "operation": "Подача дверных блоков башенным краном",
+              "unit": "шт",
+              "work_quantity": "20"
+            }
+          }
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "подача дверных блоков"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "башенный кран",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "I1",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "подача дверных блоков",
+            "name": "башенный кран",
+            "type": "equipment",
+            "origin": "inventory_recovery"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "negative": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "Запрещается сбрасывать инструменты с высоты.",
+          "2": "Содержание ........ 5"
+        }
+      },
+      "output": {
+        "works": [],
+        "resources": [],
+        "links": []
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "Запрещается сбрасывать инструменты с высоты.",
+          "2": "Содержание ........ 5"
+        },
+        "inventory": {
+          "works": [],
+          "resources": [],
+          "links": [],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": []
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "Запрещается сбрасывать инструменты с высоты.",
+          "2": "Содержание ........ 5"
+        },
+        "inventory": {
+          "works": [],
+          "resources": [],
+          "links": [],
+          "rejected": []
+        },
+        "draft": [],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "transport_aid": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "Плитку доставляют на поддоне гидравлической тележкой в отделочный цех."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "доставка плитки"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "поддон",
+            "type": "equipment",
+            "mention": "поддоне"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "гидравлическая тележка",
+            "type": "equipment",
+            "mention": "гидравлической тележкой"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "Плитку доставляют на поддоне гидравлической тележкой в отделочный цех."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "доставка плитки"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "поддон",
+              "type": "equipment",
+              "mention": "поддоне"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "гидравлическая тележка",
+              "type": "equipment",
+              "mention": "гидравлической тележкой"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "Плитку доставляют на поддоне гидравлической тележкой в отделочный цех."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "доставка плитки"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "поддон",
+              "type": "equipment",
+              "mention": "поддоне"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "гидравлическая тележка",
+              "type": "equipment",
+              "mention": "гидравлической тележкой"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "origin": "primary",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "доставка плитки",
+            "name": "поддон",
+            "type": "equipment",
+            "mention": "поддоне"
+          },
+          {
+            "id": 2,
+            "edge_uid": "E2",
+            "origin": "primary",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2",
+            "work": "доставка плитки",
+            "name": "гидравлическая тележка",
+            "type": "equipment",
+            "mention": "гидравлической тележкой"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "removal_object": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "Демонтаж старых окон выполняют с помощью ломика."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "демонтаж старых окон"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "ломик",
+            "type": "equipment",
+            "mention": "ломика"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "Демонтаж старых окон выполняют с помощью ломика."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "демонтаж старых окон"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "ломик",
+              "type": "equipment",
+              "mention": "ломика"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "Демонтаж старых окон выполняют с помощью ломика."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "демонтаж старых окон"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "ломик",
+              "type": "equipment",
+              "mention": "ломика"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "origin": "primary",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "демонтаж старых окон",
+            "name": "ломик",
+            "type": "equipment",
+            "mention": "ломика"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "main_scope": {
+    "inventory": {
+      "input": {
+        "main_work": "кладка кирпичных простенков",
+        "spans": {
+          "1": "При кладке простенков каменщик наносит раствор кельмой."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "кладка кирпичных простенков"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "каменщик",
+            "type": "labor",
+            "mention": "каменщик"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "раствор",
+            "type": "material",
+            "mention": "раствор"
+          },
+          {
+            "id": "R3",
+            "span": 1,
+            "name": "кельма",
+            "type": "equipment",
+            "mention": "кельмой"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R3"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "main_work": "кладка кирпичных простенков",
+        "spans": {
+          "1": "При кладке простенков каменщик наносит раствор кельмой."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "кладка кирпичных простенков"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "каменщик",
+              "type": "labor",
+              "mention": "каменщик"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "раствор",
+              "type": "material",
+              "mention": "раствор"
+            },
+            {
+              "id": "R3",
+              "span": 1,
+              "name": "кельма",
+              "type": "equipment",
+              "mention": "кельмой"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R3"
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R3"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "main_work": "кладка кирпичных простенков",
+        "spans": {
+          "1": "При кладке простенков каменщик наносит раствор кельмой."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "кладка кирпичных простенков"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "каменщик",
+              "type": "labor",
+              "mention": "каменщик"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "раствор",
+              "type": "material",
+              "mention": "раствор"
+            },
+            {
+              "id": "R3",
+              "span": 1,
+              "name": "кельма",
+              "type": "equipment",
+              "mention": "кельмой"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R3"
+            }
+          ],
+          "rejected": []
+        },
+        "draft": [
+          {
+            "id": 1,
+            "edge_uid": "E1",
+            "origin": "primary",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1",
+            "work": "кладка кирпичных простенков",
+            "name": "каменщик",
+            "type": "labor",
+            "mention": "каменщик"
+          },
+          {
+            "id": 2,
+            "edge_uid": "E2",
+            "origin": "primary",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2",
+            "work": "кладка кирпичных простенков",
+            "name": "раствор",
+            "type": "material",
+            "mention": "раствор"
+          },
+          {
+            "id": 3,
+            "edge_uid": "E3",
+            "origin": "primary",
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R3",
+            "work": "кладка кирпичных простенков",
+            "name": "кельма",
+            "type": "equipment",
+            "mention": "кельмой"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "control_aid": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "При выверке опалубки натягивают контрольный шнур; его не оставляют в бетоне. Опалубку проверяют уровнем."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "выверка опалубки"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "контрольный шнур",
+            "type": "equipment"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "уровень",
+            "type": "equipment"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "При выверке опалубки натягивают контрольный шнур; его не оставляют в бетоне. Опалубку проверяют уровнем."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "выверка опалубки"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "контрольный шнур",
+              "type": "equipment"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "уровень",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ]
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "При выверке опалубки натягивают контрольный шнур; его не оставляют в бетоне. Опалубку проверяют уровнем."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "выверка опалубки"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "контрольный шнур",
+              "type": "equipment"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "уровень",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ]
+        },
+        "draft": [
+          {
+            "id": 1,
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "id": 2,
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "tool_caption": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "Инструменты для окраски дверей а- кисть; б- валик."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "окраска дверей"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "кисть",
+            "type": "equipment"
+          },
+          {
+            "id": "R2",
+            "span": 1,
+            "name": "валик",
+            "type": "equipment"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "Инструменты для окраски дверей а- кисть; б- валик."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "окраска дверей"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "кисть",
+              "type": "equipment"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "валик",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ]
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "Инструменты для окраски дверей а- кисть; б- валик."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "окраска дверей"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "кисть",
+              "type": "equipment"
+            },
+            {
+              "id": "R2",
+              "span": 1,
+              "name": "валик",
+              "type": "equipment"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            },
+            {
+              "work_id": "W1",
+              "resource_id": "R2"
+            }
+          ]
+        },
+        "draft": [
+          {
+            "id": 1,
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          },
+          {
+            "id": 2,
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R2"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  },
+  "specifications": {
+    "inventory": {
+      "input": {
+        "spans": {
+          "1": "Для монтажа труб применяют хомуты диаметром 25 мм, марка М-20, ГОСТ 1234-56."
+        }
+      },
+      "output": {
+        "works": [
+          {
+            "id": "W1",
+            "span": 1,
+            "name": "монтаж труб"
+          }
+        ],
+        "resources": [
+          {
+            "id": "R1",
+            "span": 1,
+            "name": "хомуты",
+            "type": "material"
+          }
+        ],
+        "links": [
+          {
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "primary": {
+      "input": {
+        "spans": {
+          "1": "Для монтажа труб применяют хомуты диаметром 25 мм, марка М-20, ГОСТ 1234-56."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "монтаж труб"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "хомуты",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ]
+        }
+      },
+      "output": {
+        "items": [
+          {
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ]
+      }
+    },
+    "review": {
+      "input": {
+        "spans": {
+          "1": "Для монтажа труб применяют хомуты диаметром 25 мм, марка М-20, ГОСТ 1234-56."
+        },
+        "inventory": {
+          "works": [
+            {
+              "id": "W1",
+              "span": 1,
+              "name": "монтаж труб"
+            }
+          ],
+          "resources": [
+            {
+              "id": "R1",
+              "span": 1,
+              "name": "хомуты",
+              "type": "material"
+            }
+          ],
+          "links": [
+            {
+              "work_id": "W1",
+              "resource_id": "R1"
+            }
+          ]
+        },
+        "draft": [
+          {
+            "id": 1,
+            "span": 1,
+            "work_id": "W1",
+            "resource_id": "R1"
+          }
+        ],
+        "unlinked_ids": []
+      },
+      "output": {
+        "add": [],
+        "update": [],
+        "drop": [],
+        "flag": []
+      }
+    }
+  }
+}

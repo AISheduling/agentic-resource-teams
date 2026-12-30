@@ -1,0 +1,18 @@
+method: HYBRID
+corpus: data/corpus
+corpus_map: configs/corpus_map.json
+queries: data/prepared/retrieval/dev.jsonl
+unit: fragment
+k: 10
+cutoffs:
+- 1
+- 5
+- 10
+stage: diagnostic
+dataset: dev-partial
+k1: 1.5
+b: 0.75
+model: RamsesDIIP/me5-large-construction-esp-cat-v2
+model_revision: null
+rrf_k: 60
+candidate_k: 20

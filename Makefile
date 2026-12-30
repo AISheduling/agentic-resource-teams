@@ -1,32 +1,16 @@
-# One target for the agent hook, pre-commit and CI: `make check`.
-.PHONY: check lint types test fmt run mlflow overlay rename
-
+.PHONY: check lint types test prepare evaluate
+export MLFLOW_DISABLE_TELEMETRY = true
+export PYTHONHASHSEED = 0
 check: lint types test
-
 lint:
 	uv run ruff format --check .
 	uv run ruff check .
-
 types:
 	uv run mypy
-
 test:
 	uv run pytest
-
-fmt:
-	uv run ruff format .
-	uv run ruff check --fix .
-
-run:
-	uv run python -m nir_project --config configs/smoke.yaml
-
-mlflow:
-	uv run mlflow ui --backend-store-uri sqlite:///mlflow.db
-
-OVERLAY_VERSION ?= v0.1.0
-overlay:
-	sh scripts/connect_overlay.sh $(OVERLAY_VERSION)
-
-rename:
-	@test -n "$(NAME)" || { echo "usage: make rename NAME=<new_package_name>"; exit 1; }
-	uv run python scripts/rename.py $(NAME)
+prepare:
+	uv run python scripts/prepare_data.py
+evaluate:
+	uv run python scripts/evaluate.py --dataset DEV120
+	uv run python scripts/evaluate.py --dataset TEST40

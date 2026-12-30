@@ -1,0 +1,202 @@
+{
+  "pdf_sha256": "22fd32b54fd879d22db9db0a899cc44cd81fffabc18cac09fffb51b2473ccf91",
+  "doc_id": "SRC.GESN_2022",
+  "pages": 45,
+  "counts": {
+    "snapshot_rows": 960,
+    "norm_column_header_rows": 54,
+    "unit_cells_checked": 906,
+    "selected_column_cells_checked": 2428
+  },
+  "confirmed_plain_meter_units": [
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 10,
+      "row_start": 458,
+      "row_end": 607,
+      "page_sha256": "514f5e89d2c8348437e7c0c258ffc10a56fcdda949e6d847c7d294df4e19b2e6",
+      "resource_code": "12.1.02.15",
+      "unit": "м",
+      "unit_bbox": [
+        354.35,
+        118.4,
+        405.56,
+        128.91
+      ],
+      "unit_start": 602,
+      "unit_end": 603
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 10,
+      "row_start": 1482,
+      "row_end": 1635,
+      "page_sha256": "514f5e89d2c8348437e7c0c258ffc10a56fcdda949e6d847c7d294df4e19b2e6",
+      "resource_code": "12.1.02.15",
+      "unit": "м",
+      "unit_bbox": [
+        433.81,
+        372.59,
+        485.04,
+        383.14
+      ],
+      "unit_start": 1626,
+      "unit_end": 1627
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 32,
+      "row_start": 1247,
+      "row_end": 1288,
+      "page_sha256": "7b95475899b137f57f2621849e3b9745702b7ededfd05fdabb77fa2c4c8a4951",
+      "resource_code": "05.1.07.28",
+      "unit": "м",
+      "unit_bbox": [
+        392.53,
+        273.11,
+        444.0,
+        284.15
+      ],
+      "unit_start": 1281,
+      "unit_end": 1282
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 33,
+      "row_start": 1109,
+      "row_end": 1198,
+      "page_sha256": "26d4708e4a5df8b6e2736b25821df9becca30bbc2582aedd85fa8c94723297ca",
+      "resource_code": "24.2.05.01-0005",
+      "unit": "м",
+      "unit_bbox": [
+        354.28,
+        239.18,
+        405.55,
+        249.65
+      ],
+      "unit_start": 1195,
+      "unit_end": 1196
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 33,
+      "row_start": 1199,
+      "row_end": 1301,
+      "page_sha256": "26d4708e4a5df8b6e2736b25821df9becca30bbc2582aedd85fa8c94723297ca",
+      "resource_code": "24.2.05.01-0006",
+      "unit": "м",
+      "unit_bbox": [
+        354.28,
+        259.73,
+        405.55,
+        270.17
+      ],
+      "unit_start": 1285,
+      "unit_end": 1286
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 34,
+      "row_start": 3633,
+      "row_end": 3724,
+      "page_sha256": "d02b19c5e6f0fb6aeb94f63b4cde2909ed2e3f84eecc36740e1eb00396294604",
+      "resource_code": "24.2.05.01-0005",
+      "unit": "м",
+      "unit_bbox": [
+        354.3,
+        777.0,
+        405.55,
+        787.44
+      ],
+      "unit_start": 3719,
+      "unit_end": 3720
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 35,
+      "row_start": 55,
+      "row_end": 153,
+      "page_sha256": "6544c91cbdcd19c8e75a79c0b4622566382c962910ae085fffc1d74b3cb874fa",
+      "resource_code": "24.2.05.01-0006",
+      "unit": "м",
+      "unit_bbox": [
+        354.32,
+        40.72,
+        405.55,
+        51.24
+      ],
+      "unit_start": 141,
+      "unit_end": 142
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 36,
+      "row_start": 712,
+      "row_end": 805,
+      "page_sha256": "4ccc439e7521a6aff83972a64569e6cf701226e75321604f5f56ad904e8a9a49",
+      "resource_code": "08.1.05.03-0061",
+      "unit": "м",
+      "unit_bbox": [
+        354.27,
+        188.78,
+        405.55,
+        199.11
+      ],
+      "unit_start": 800,
+      "unit_end": 801
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 36,
+      "row_start": 1542,
+      "row_end": 1644,
+      "page_sha256": "4ccc439e7521a6aff83972a64569e6cf701226e75321604f5f56ad904e8a9a49",
+      "resource_code": "08.1.05.07-0003",
+      "unit": "м",
+      "unit_bbox": [
+        354.27,
+        352.97,
+        405.55,
+        363.41
+      ],
+      "unit_start": 1632,
+      "unit_end": 1633
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 37,
+      "row_start": 2347,
+      "row_end": 2392,
+      "page_sha256": "3977df36de024cf8e24ca158d388ff10d1e143e07e76b6e59fa260bba6e999c4",
+      "resource_code": "08.1.05.07",
+      "unit": "м",
+      "unit_bbox": [
+        354.3,
+        473.11,
+        405.55,
+        483.97
+      ],
+      "unit_start": 2380,
+      "unit_end": 2381
+    },
+    {
+      "doc_id": "SRC.GESN_2022",
+      "page": 37,
+      "row_start": 2764,
+      "row_end": 2857,
+      "page_sha256": "3977df36de024cf8e24ca158d388ff10d1e143e07e76b6e59fa260bba6e999c4",
+      "resource_code": "08.1.05.03-0061",
+      "unit": "м",
+      "unit_bbox": [
+        354.3,
+        566.35,
+        405.55,
+        576.71
+      ],
+      "unit_start": 2852,
+      "unit_end": 2853
+    }
+  ],
+  "bbox_differences": [],
+  "method": "Poppler bbox-layout: word center within source snapshot cell rectangle; code and literal glyph must agree."
+}

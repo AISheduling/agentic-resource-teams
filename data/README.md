@@ -1,5 +1,20 @@
-# data/
+# Данные для воспроизведения
 
-Ignored by Git except this file. Raw data, weights and large files live in MLflow, MinIO or the
-cluster storage; the project README says how to fetch them. At most a tiny labelled sample may be
-committed here, by agreement with the supervisor.
+В этом снимке Git есть извлечённые тексты в `corpus/`, разметка в `annotations/`, пилотные пакеты в `packages/` и подготовленные входы в `prepared/`. Реестр [sources_rw.yaml](sources_rw.yaml) описывает источники. [Карта корпуса](../configs/corpus_map.json) связывает идентификаторы документов и файлы.
+
+## Проверка из корня проекта
+
+```powershell
+uv sync --locked
+uv run --no-sync python scripts/prepare_data.py
+uv run --no-sync python scripts/run_experiment.py --dataset DEV120 --check
+uv run --no-sync python scripts/run_experiment.py --dataset TEST40 --check
+```
+
+Команды сверяют подготовленные выборки с разметкой и проверяют входы без запросов к модели. Для поиска используются [запросы с частичной разметкой](prepared/retrieval/dev.jsonl). Для извлечения используются DEV120 и исходная TEST40. Результаты TEST40 анализировали при разработке. Синтетические документы и ранние пилотные пакеты не входят в сравнение методов на нормативных источниках.
+
+## Доступ к оригиналам
+
+Для визуальной сверки нужны оригинальные PDF из архива проекта. Их можно разместить локально в `data/sources/`. Скрипт подготовки выводит контрольные суммы найденных PDF. Снимок [source_snapshot.json](../configs/source_snapshot.json) относится к ранней версии корпуса.
+
+Условия распространения текстов и порядок доступа к оригиналам требуют согласования с руководителем. В частности, для двух карт в реестре указано использование извлечений. Не добавляйте в Git исходные PDF, резервные архивы или журналы запросов.

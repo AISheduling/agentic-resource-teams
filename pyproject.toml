@@ -13,6 +13,17 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.optional-dependencies]
+vector = [
+    "sentence-transformers==5.1.2",
+]
+llm = [
+    "litellm>=1.80,<2",
+]
+gateway = [
+    "openai>=3.74.1,<4",
+]
+
 [dependency-groups]
 dev = [
     "mypy>=1.15",
@@ -39,7 +50,7 @@ select = ["E", "F", "I", "B", "UP", "N", "W", "SIM"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src", "tests"]
+files = ["src", "scripts", "tests"]
 strict = true
 ignore_missing_imports = true
 

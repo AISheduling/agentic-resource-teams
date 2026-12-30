@@ -1,0 +1,27 @@
+{
+  "origin_commit": "3fefa9fba3acd6cd82cb87c64a3d1378aa906a15",
+  "files": {
+    "data/annotations/dev.jsonl": "654f74ae6aa5b70b3ac02b8967d820269cea95bf379ebad35c20b1ebef098357",
+    "data/annotations/test.jsonl": "7b0364d98abe5a324c02b1bd9b00fc55f5eef4911f9318b7d12b7915a0b2f579",
+    "data/corpus/07_history_synth_1_zhurnal.txt": "f601984ac092f6349392e00497785f9d17cf5dc169e24b1f9f72b5edec6e0fec",
+    "data/corpus/08_history_synth_2_akt.txt": "a834e41f52dd5aa1c9ffa23d5593501b031418d66be4e3e15de930d2502d7c72",
+    "data/corpus/09_history_synth_3_vedomost.txt": "1093577286131ef89643e5195ffa44647b9398501e125bd29cd7c4f33bd2578e",
+    "data/corpus/2a19fabd.txt": "0cc3597156eb2357d48b62ff29af83763d54676fc36c24a4a4445af366e594ff",
+    "data/corpus/5a524561.txt": "64a688241d2af01cd53123008098a94a74dee94d6ff4e187630e5ba05256851d",
+    "data/corpus/a23763d1.txt": "439d3f58e66064f9da30acf494e4a3ae2b746a1aaa2661916e9a7f23eddc2fe5",
+    "data/corpus/dadfc8d0.txt": "856e4ecbd0095f1b35037d64b04328cf8fb45c590154874fca2e1b356eaecbb1",
+    "data/corpus/e7024228.txt": "0452933c80ca1ff7487f4b4bdccbc38496fa1aa5245aa5809f36eb0671888a9a",
+    "data/corpus/f17c1436.txt": "ceac91e5c0c6251be24eaa65acfebe5c744717373391f6b4ec467e0f5d06615c",
+    "data/packages/PKG-01.yaml": "a3f5d227809ca2f0a7a58d72ddf0fc3a8f67d1e52ce7680184cbf1c99996ad7a",
+    "data/packages/PKG-02.yaml": "9e34aee6a13e446459f80906418b39cc6d36a6cf69c14abce14ae20f004170c2",
+    "data/packages/PKG-03.yaml": "5d9660ae68af8a14055d22c68728a16f15eef0ee951862a167da41a3cbe36877",
+    "data/packages/PKG-04.yaml": "3f47cb2be2693e30c23fa3d61308a4a3062782c1169ee729fc9f146aa5c04fa8",
+    "data/packages/PKG-05.yaml": "f124176492037aed5cf71fcd681eacb833bf5e1b7696167a54db8f72c7218eeb",
+    "data/packages/PKG-06.yaml": "517e5abf505b6a0a516e1af8aa24afab1891346a61ffb780491214f1f71ecc47",
+    "data/packages/PKG-07.yaml": "11079733446ef7a7b92cf3214fefd8fe999d4846b48c6e92354bb0099dc0315d",
+    "data/packages/PKG-08.yaml": "132d8fcd1ba0478e4d7d9401f9475fbf64a56e49ca8d024331b82c93814a08c9",
+    "data/packages/PKG-09.yaml": "c6b2a50985b2765e37a4f6099c6a4bb077757ee1515a7f932d667446ebcc79a9",
+    "data/packages/PKG-10.yaml": "dac789821f6bb21ae7e2bfbe921cc0d212711e964252f10117bf7fe7273e80e1",
+    "data/packages/PKG-11.yaml": "d44443226756df4d51bda1ece7b08b68240565a33328dcf51f88e65f2c170177"
+  }
+}
